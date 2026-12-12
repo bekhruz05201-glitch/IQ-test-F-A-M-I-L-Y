@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEHRUZ IQ ARENA — Oilaviy Zakovat Musobaqasi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <!-- Yuqori panel -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🧠</div>
+      <div>
+        <span class="brand-title">BEHRUZ <span>IQ ARENA</span></span>
+        <span class="brand-sub">15 Savol • Hayotiy va Mantiqiy IQ</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn-ghost" id="soundToggle" onclick="toggleSound()">🔊 Ovoz: Yoniq</button>
+      <button class="btn-ghost" onclick="scrollToLeaderboard()">🏆 Reyting (<span id="recordBadge">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1-EKRAN: Boshlash -->
+    <section id="startScreen" class="card hero-card">
+      <div class="pill-badge">15 SAVOL • TASODIFIY BAZA • OILAVIY REYTING</div>
+      <h1>Oilada kim <span>1-o‘rin</span> va eng baland <span>IQ</span> egasi?</h1>
+      <p class="hero-desc">
+        Har safar 24 ta zakovat va mantiq savolidan tasodifiy 15 tasi tushadi.
+        Maktab formulalari emas — faqat ziyraklik, mantiq va tez fikrlash!
+      </p>
+
+      <div class="player-form">
+        <div class="input-group">
+          <label for="playerName">Ishtirokchi ismi</label>
+          <input type="text" id="playerName" placeholder="Masalan: Behruz" maxlength="20" />
+        </div>
+
+        <div class="input-group">
+          <label for="playerAge">Yoshi (ixtiyoriy)</label>
+          <input type="number" id="playerAge" placeholder="15" min="5" max="110" />
+        </div>
+      </div>
+
+      <div class="quick-names">
+        <span>Tez tanlash:</span>
+        <button type="button" class="chip-btn" onclick="fillPlayer('Aslzoda')">Aslzoda</button>
+        <button type="button" class="chip-btn" onclick="fillPlayer('Bahrom')">Bahrom</button>
+        <button type="button" class="chip-btn" onclick="fillPlayer('Shoxista')">Shoxista</button>
+        <button type="button" class="chip-btn" onclick="fillPlayer('Javohir')">Javohir</button>
+        <button type="button" class="chip-btn" onclick="fillPlayer('Behruz')">Behruz</button>
+        <button type="button" class="chip-btn" onclick="fillPlayer('Malohat')">Malohat</button>
+      </div>
+
+      <button class="btn-primary btn-large" onclick="startQuiz()">
+        15 ta yangi savol bilan boshlash 🚀
+      </button>
+
+      <div class="features-row">
+        <div class="mini-stat">
+          <strong>15 ta savol</strong>
+          <span>Har o‘yinda aralashtiriladi</span>
+        </div>
+        <div class="mini-stat">
+          <strong>1-o‘rin & Farq</strong>
+          <span>Kim oldinda, kim necha IQ</span>
+        </div>
+        <div class="mini-stat">
+          <strong>Tezlik bonusi</strong>
+          <span>Tez javob qo‘shimcha ball beradi</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-EKRAN: Savollar -->
+    <section id="quizScreen" class="card quiz-card hidden">
+      <div class="quiz-header">
+        <div class="player-tag">
+          👤 <strong id="activePlayerLabel">Behruz</strong>
+        </div>
+
+        <div class="progress-info">
+          Savol <strong id="questionIndex">1</strong> / <span id="totalQuestions">15</span>
+        </div>
+
+        <div class="timer-box" id="timerBox">
+          ⏱ <span id="timerText">25</span>s
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-meta">
+        <span class="category-badge" id="categoryBadge">Zakovat</span>
+        <span class="points-badge" id="difficultyBadge">IQ Test</span>
+      </div>
+
+      <h2 class="question-text" id="questionText">Savol...</h2>
+      <div class="visual-box hidden" id="visualBox"></div>
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <div class="feedback-bar hidden" id="feedbackBar">
+        <div class="feedback-text" id="feedbackText"></div>
+        <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">Keyingi savol →</button>
+      </div>
+    </section>
+
+    <!-- 3-EKRAN: Natija va Oilaviy Solishtiruv -->
+    <section id="resultScreen" class="card result-card hidden">
+      <div class="trophy-circle" id="trophyIcon">🏆</div>
+      <div class="pill-badge" id="rankTitleBadge">NATIJA TAYYOR</div>
+      <h2><span id="resultName">Behruz</span>, sizning natijangiz:</h2>
+
+      <div class="iq-score-box">
+        <span class="iq-label">SIZNING IQ DARAJANGIZ</span>
+        <div class="iq-number" id="finalIqScore">130</div>
+        <span class="iq-unit" id="currentPlaceLabel">1-O‘RIN (CHEMPION)</span>
+      </div>
+
+      <p class="result-comment" id="resultComment"></p>
+
+      <div class="result-stats-grid">
+        <div class="res-stat">
+          <strong id="correctCount">12 / 15</strong>
+          <span>To‘g‘ri javoblar</span>
+        </div>
+        <div class="res-stat">
+          <strong id="accuracyRate">80%</strong>
+          <span>Aniqlik</span>
+        </div>
+        <div class="res-stat">
+          <strong id="avgTime">7.5s</strong>
+          <span>O‘rtacha vaqt</span>
+        </div>
+      </div>
+
+      <div class="comparison-box">
+        <h3>📊 Barcha ishtirokchilar natijasi (1-o‘rin kimda?)</h3>
+        <div id="resultComparisonList" class="lb-list"></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-primary" onclick="resetToStart()">Keyingi ishtirokchi boshlasin 🔄</button>
+        <button class="btn-outline" onclick="shareResult()">Natijani nusxalash 📋</button>
+      </div>
+      <div id="copyNotice" class="copy-notice hidden">Natija nusxalandi!</div>
+    </section>
+
+    <!-- DOIMIY REYTING JADVALI -->
+    <section id="leaderboardSection" class="card leaderboard-card">
+      <div class="lb-header">
+        <div>
+          <h3>👑 Oilaviy Rekordlar Jadvali (1-o‘rin kimda?)</h3>
+          <p>Eng yuqori IQ ko‘rsatkichiga ega ishtirokchilar ro‘yxati</p>
+        </div>
+        <button class="btn-danger-small" onclick="clearLeaderboard()">Tozalash</button>
+      </div>
+
+      <div id="leaderboardList" class="lb-list"></div>
+    </section>
+  </main>
+
+  <script>
+    // 24 ta sof IQ, zakovat va mantiq savoli (geometriya va quruq matematika yo'q)
+    const questionBank = [
+      {
+        category: "Ziyraklik va tuzoq",
+        difficulty: "IQ Mantiq",
+        question: "Yugurish musobaqasida siz 2-o‘rinda ketayotgan odamni quvib o‘tdingiz. Endi nechanchi o‘rindasiz?",
+        visual: "1-o‘rin   |   2-o‘rin (quvib o‘tildi)   |   3-o‘rin",
+        options: ["1-o‘rinda", "2-o‘rinda", "3-o‘rinda", "Oxirgisida"],
+        correct: 1,
+        explanation: "2-o‘rindagi odamdan o‘tsangiz, uning o‘rnini olasiz — demak, 2-o‘rinda bo‘lasiz."
+      },
+      {
+        category: "Diqqat sinovi",
+        difficulty: "IQ Mantiq",
+        question: "Bir yilda nechta oyda 28 kun bor?",
+        visual: "Yanvar • Fevral • Mart • ... • Dekabr",
+        options: ["Faqat 1 ta", "6 ta", "11 ta", "Barcha 12 ta"],
+        correct: 3,
+        explanation: "Har bir oyda kamida 28 ta kun bor (fevralda 28 yoki 29, qolganlarida 30 yoki 31)."
+      },
+      {
+        category: "Mantiqiy topishmoq",
+        difficulty: "Zakovat",
+        question: "3 ta mushuk 3 ta sichqonni 3 daqiqada tutsa, 100 ta mushuk 100 ta sichqonni necha daqiqada tutadi?",
+        visual: "3 mushuk → 3 sichqon (3 daqiqa)",
+        options: ["100 daqiqa", "33 daqiqa", "3 daqiqa", "1 daqiqa"],
+        correct: 2,
+        explanation: "Har bir mushuk o‘z sichqonini baravariga 3 daqiqada tutadi."
+      },
+      {
+        category: "Ziyraklik va tuzoq",
+        difficulty: "IQ Mantiq",
+        question: "Stolda 3 ta olma turgan edi. Siz 2 tasini olib qo‘ydingiz. Sizda nechta olma bor?",
+        visual: "🍎 🍎 🍎  →  2 tasini oldingiz",
+        options: ["1 ta", "2 ta", "3 ta", "0 ta"],
+        correct: 1,
+        explanation: "Stolda 1 ta qoladi, lekin o‘zingiz olgan 2 ta olma sizda turibdi."
+      },
+      {
+        category: "Mantiqiy bog‘liqlik",
+        difficulty: "Zakovat",
+        question: "Soat qo‘lga, ko‘zoynak ko‘zga, paypoq esa nimaga?",
+        visual: "Soat → Qo‘l   |   Ko‘zoynak → Ko‘z   |   Paypoq → ?",
+        options: ["Boshga", "Oyoqqa", "Qo‘lqopga", "Cho‘ntakka"],
+        correct: 1,
+        explanation: "Paypoq oyoqqa kiyiladi."
+      },
+      {
+        category: "Ortiqchasini top",
+        difficulty: "IQ Mantiq",
+        question: "Qaysi so‘z qolganlaridan farq qiladi?",
+        visual: "Qilich   •   Qalqon   •   Nayza   •   Kamon",
+        options: ["Qilich", "Qalqon", "Nayza", "Kamon"],
+        correct: 1,
+        explanation: "Qilich, nayza va kamon — hujum quroli, qalqon esa himoya vositasi."
+      },
+      {
+        category: "Oila mantiqi",
+        difficulty: "Zakovat",
+        question: "Otangizning yagona o‘g‘li, lekin siz emassiz — u sizga kim bo‘ladi?",
+        visual: "Otangizning o‘g‘li (siz emas)",
+        options: ["Akangiz yoki ukangiz", "Amakingiz", "Jiyaningiz", "Tog‘angiz"],
+        correct: 0,
+        explanation: "Otangizning o‘g‘illari ichida siz bo‘lmasangiz, demak u akangiz yoki ukangiz."
+      },
+      {
+        category: "Kunlar mantiqi",
+        difficulty: "IQ Mantiq",
+        question: "Agar kechagi kun ertangi kundan 2 kun oldin kelgan bo‘lsa, bugun haftaning qaysi kuni? (Agar bugun Juma bo‘lsa)",
+        visual: "Kecha (Payshanba) ← Bugun (Juma) → Ertaga (Shanba)",
+        options: ["Chorshanba", "Payshanba", "Juma", "Shanba"],
+        correct: 2,
+        explanation: "Bugun Juma bo‘lsa, ertaga Shanba; kechagi Payshanba Shanbadan 2 kun oldin keladi."
+      },
+      {
+        category: "Qator mantiqi",
+        difficulty: "Zakovat",
+        question: "Qatorni davom ettiring: Dushanba, Chorshanba, Juma, ?",
+        visual: "Dushanba  →  Chorshanba  →  Juma  →  [ ? ]",
+        options: ["Shanba", "Yakshanba", "Seshanba", "Payshanba"],
+        correct: 1,
+        explanation: "Har safar bitta kun tashlab o‘tilmoqda: Seshanba tashlandi → Chorshanba; Payshanba tashlandi → Juma; Shanba tashlansa → Yakshanba."
+      },
+      {
+        category: "Ziyraklik va tuzoq",
+        difficulty: "IQ Mantiq",
+        question: "100 sonidan 25 ni necha marta ayirish mumkin?",
+        visual: "100 dan 25 ayiriladi...",
+        options: ["4 marta", "3 marta", "Faqat 1 marta", "5 marta"],
+        correct: 2,
+        explanation: "Birinchi marta ayirgandan keyin 75 bo‘lib qoladi — endi 100 dan ayirmaysiz."
+      },
+      {
+        category: "Hayotiy mantiq",
+        difficulty: "Zakovat",
+        question: "Qorong‘i xonada 1 dona gugurt chupi bor. Xonada lampa, sham va pechka bor. Birinchi nimani yoqasiz?",
+        visual: "🕯 Sham   •   💡 Lampa   •   🔥 Pechka   •   🧨 Gugurt",
+        options: ["Shamni", "Lampani", "Pechkani", "Gugurt chupini"],
+        correct: 3,
+        explanation: "Avval gugurt chupining o‘zini yoqmasangiz, boshqasini yoqa olmaysiz!"
+      },
+      {
+        category: "So‘z o‘yini",
+        difficulty: "IQ Mantiq",
+        question: "Qaysi oy 28 kun bilan boshlanadi?",
+        visual: "28-kun bilan boshlanadigan oy...",
+        options: ["Faqat Fevral", "Faqat Yanvar", "Barcha 12 ta oy", "Hech qaysi oy"],
+        correct: 2,
+        explanation: "Har bir oyda 28-sana bor, shuning uchun 28-kundan keyingi kunlar ham har oyda uchraydi."
+      },
+      {
+        category: "Munosabat mantiqi",
+        difficulty: "Zakovat",
+        question: "Kitob o‘qishga, kalit nimaga?",
+        visual: "Kitob → O‘qish   |   Kalit → ?",
+        options: ["Yozishga", "Ochishga", "Chizishga", "Sanashga"],
+        correct: 1,
+        explanation: "Kitob o‘qish uchun, kalit eshik yoki qulfni ochish uchun."
+      },
+      {
+        category: "Ziyraklik testi",
+        difficulty: "IQ Mantiq",
+        question: "Qaysi narsa yomg‘ir yog‘ganda ham ho‘l bo‘lmaydi?",
+        visual: "🌧 Yomg‘ir ostida...",
+        options: ["Soyabon", "Suv", "Qog‘oz", "Kiyim"],
+        correct: 1,
+        explanation: "Suvning o‘zi allaqachon suyuq — u yana ho‘l bo‘lmaydi."
+      },
+      {
+        category: "Qator mantiqi",
+        difficulty: "Zakovat",
+        question: "Keyingi harfni toping: A, V, G, D, ?",
+        visual: "A  →  V  →  G  →  D  →  [ ? ]",
+        options: ["E", "Y", "Z", "O"],
+        correct: 0,
+        explanation: "Alifbo ketma-ketligida keyingi harf — E."
+      },
+      {
+        category: "Mantiqiy xulosa",
+        difficulty: "IQ Mantiq",
+        question: "Ali Validan baland. Vali Ganidan baland. Eng past bo‘yli kim?",
+        visual: "Ali > Vali > G‘ani",
+        options: ["Ali", "Vali", "G‘ani", "Uchalasi bir xil"],
+        correct: 2,
+        explanation: "Ali eng baland, Vali o‘rtada, G‘ani eng past."
+      },
+      {
+        category: "Hayotiy zakovat",
+        difficulty: "Zakovat",
+        question: "Ikki kishi shaxmat o‘ynadi, har biri 3 partiyadan o‘ynab, 3 martadan yutdi. Bu qanday bo‘lishi mumkin?",
+        visual: "♟ Shaxmat partiyasi",
+        options: [
+          "Ular bir-biri bilan emas, boshqalar bilan o‘ynashgan",
+          "Hakamlarda xato bo‘lgan",
+          "Durang yutish deb hisoblangan",
+          "Mumkin emas"
+        ],
+        correct: 0,
+        explanation: "Ular o‘zaro emas, balki boshqa raqiblar bilan o‘ynashgan!"
+      },
+      {
+        category: "Ziyraklik va tuzoq",
+        difficulty: "IQ Mantiq",
+        question: "Qaysi savolga hech qachon 'Ha' deb javob berib bo‘lmaydi?",
+        visual: "❓ Maxsus savol",
+        options: [
+          "Hozir uyg‘oqmisiz?",
+          "Hozir uxlab yotibsizmi?",
+          "O‘zbekistonda yashaysizmi?",
+          "Hozir kun kunduzmi?"
+        ],
+        correct: 1,
+        explanation: "Agar uxlab yotgan bo‘lsangiz, javob bera olmaysiz; uyg‘oq bo‘lsangiz, javob 'Yo‘q' bo‘ladi."
+      },
+      {
+        category: "Ketma-ketlik",
+        difficulty: "Zakovat",
+        question: "Qatorni davom ettiring: Bahor, Yoz, Kuz, ?",
+        visual: "Bahor  →  Yoz  →  Kuz  →  [ ? ]",
+        options: ["Navro‘z", "Qish", "Dekabr", "Avtobus"],
+        correct: 1,
+        explanation: "Yil fasllari ketma-ketligida kuzdan keyin qish keladi."
+      },
+      {
+        category: "Mantiqiy bog‘liqlik",
+        difficulty: "IQ Mantiq",
+        question: "Suv muzlasa muzga aylanadi, suv bug‘lansa nimaga aylanadi?",
+        visual: "Suv + Sovuq = Muz   |   Suv + Issiq = ?",
+        options: ["Toshga", "Bug‘ga", "Qorga", "Tuzga"],
+        correct: 1,
+        explanation: "Suv qiziganda bug‘ga aylanadi."
+      },
+      {
+        category: "Topishmoq",
+        difficulty: "Zakovat",
+        question: "Nima sizga tegishli, lekin undan boshqalar ko‘proq foydalanadi?",
+        visual: "👤 Har bir insonda bor...",
+        options: ["Telefon", "Ismingiz", "Kiyimingiz", "Xonangiz"],
+        correct: 1,
+        explanation: "Ismingiz sizniki, lekin odamlar sizni ko‘proq ismingiz bilan chaqiradi."
+      },
+      {
+        category: "Mantiqiy tartib",
+        difficulty: "IQ Mantiq",
+        question: "Quyidagilardan qaysi biri eng oxirida sodir bo‘ladi?",
+        visual: "1) Uyg‘onish  2) Nonushta  3) Uyquga yotish  4) Yuz yuvish",
+        options: ["Uyg‘onish", "Nonushta", "Uyquga yotish", "Yuz yuvish"],
+        correct: 2,
+        explanation: "Kun oxirida uyquga yotish sodir bo‘ladi."
+      },
+      {
+        category: "Ziyraklik testi",
+        difficulty: "Zakovat",
+        question: "Qaysi oyda 30 kun bor?",
+        visual: "30 kunlik oylar...",
+        options: [
+          "Faqat Aprelda",
+          "Faqat Sentyabrda",
+          "Fevraldan boshqa aksariyat oylarda",
+          "Faqat Iyunda"
+        ],
+        correct: 2,
+        explanation: "Fevralda 28/29 kun bo‘ladi, qolgan ko‘plab oylarda 30 yoki 31 kun bor (30-sana har oyda o‘tadi)."
+      },
+      {
+        category: "Sof mantiq",
+        difficulty: "IQ Mantiq",
+        question: "Agar hamma kitoblar qiziq bo‘lsa va 'Zakovat' — kitob bo‘lsa, u qanday?",
+        visual: "Hamma kitoblar = Qiziq   |   'Zakovat' = Kitob",
+        options: [
+          "Qiziq",
+          "Qimmat",
+          "Qalin",
+          "Ruchka"
+        ],
+        correct: 0,
+        explanation: "Barcha kitoblar qiziq bo‘lsa, demak 'Zakovat' kitobi ham qiziq."
+      }
+    ];
+
+    const QUESTIONS_PER_GAME = 15;
+
+    let activeQuestions = [];
+    let currentIdx = 0;
+    let score = 0;
+    let timeBonusTotal = 0;
+    let totalTimeSpent = 0;
+    let timeLeft = 25;
+    let timerInterval = null;
+    let answered = false;
+    let soundEnabled = true;
+    let player = { name: "Behruz", age: "" };
+    let lastIqResult = 100;
+    let lastEntryId = null;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(520, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.linearRampToValueAtTime(130, ctx.currentTime + 0.25);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.28);
+        } else if (type === "win") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, ctx.currentTime);
+          osc.frequency.setValueAtTime(554, ctx.currentTime + 0.12);
+          osc.frequency.setValueAtTime(659, ctx.currentTime + 0.24);
+          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.36);
+          gain.gain.setValueAtTime(0.16, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.6);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundToggle").textContent =
+        soundEnabled ? "🔊 Ovoz: Yoniq" : "🔇 Ovoz: O‘chiq";
+    }
+
+    function fillPlayer(name) {
+      document.getElementById("playerName").value = name;
+    }
+
+    function scrollToLeaderboard() {
+      document.getElementById("leaderboardSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function startQuiz() {
+      const nameInput = document.getElementById("playerName").value.trim();
+      const ageInput = document.getElementById("playerAge").value.trim();
+
+      player.name = nameInput || "Behruz";
+      player.age = ageInput;
+
+      activeQuestions = shuffleArray(questionBank).slice(0, QUESTIONS_PER_GAME);
+
+      currentIdx = 0;
+      score = 0;
+      timeBonusTotal = 0;
+      totalTimeSpent = 0;
+
+      document.getElementById("activePlayerLabel").textContent =
+        player.age ? `${player.name} (${player.age} yosh)` : player.name;
+      document.getElementById("totalQuestions").textContent = activeQuestions.length;
+
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      clearInterval(timerInterval);
+      timeLeft = 25;
+
+      const q = activeQuestions[currentIdx];
+      document.getElementById("questionIndex").textContent = currentIdx + 1;
+      document.getElementById("progressFill").style.width =
+        ((currentIdx / activeQuestions.length) * 100) + "%";
+
+      document.getElementById("categoryBadge").textContent = q.category;
+      document.getElementById("difficultyBadge").textContent = q.difficulty;
+      document.getElementById("questionText").textContent = q.question;
+
+      const visualBox = document.getElementById("visualBox");
+      if (q.visual) {
+        visualBox.textContent = q.visual;
+        visualBox.classList.remove("hidden");
+      } else {
+        visualBox.classList.add("hidden");
+      }
+
+      const grid = document.getElementById("optionsGrid");
+      const letters = ["A", "B", "C", "D"];
+      grid.innerHTML = q.options.map((opt, idx) => `
+        <button class="option-btn" onclick="selectOption(${idx})">
+          <span class="opt-letter">${letters[idx]}</span>
+          <span class="opt-text">${opt}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("feedbackBar").classList.add("hidden");
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerUI();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const timerText = document.getElementById("timerText");
+      const timerBox = document.getElementById("timerBox");
+      timerText.textContent = timeLeft;
+      if (timeLeft <= 7) {
+        timerBox.classList.add("timer-danger");
+      } else {
+        timerBox.classList.remove("timer-danger");
+      }
+    }
+
+    function selectOption(selectedIdx) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timerInterval);
+
+      const spent = 25 - timeLeft;
+      totalTimeSpent += spent;
+
+      const q = activeQuestions[currentIdx];
+      const buttons = document.querySelectorAll(".option-btn");
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) btn.classList.add("correct");
+        if (idx === selectedIdx && idx !== q.correct) btn.classList.add("wrong");
+      });
+
+      const fbText = document.getElementById("feedbackText");
+      if (selectedIdx === q.correct) {
+        score++;
+        timeBonusTotal += Math.max(0, timeLeft);
+        playTone("correct");
+        fbText.innerHTML = `<strong>✅ To‘g‘ri!</strong> ${q.explanation}`;
+      } else {
+        playTone("wrong");
+        fbText.innerHTML = `<strong>❌ Noto‘g‘ri.</strong> ${q.explanation}`;
+      }
+
+      document.getElementById("nextBtn").textContent =
+        currentIdx === activeQuestions.length - 1 ? "Natijani ko‘rish 🏆" : "Keyingi savol →";
+      document.getElementById("feedbackBar").classList.remove("hidden");
+    }
+
+    function handleTimeout() {
+      if (answered) return;
+      answered = true;
+      totalTimeSpent += 25;
+
+      const q = activeQuestions[currentIdx];
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) btn.classList.add("correct");
+      });
+
+      playTone("wrong");
+      document.getElementById("feedbackText").innerHTML =
+        `<strong>⌛ Vaqt tugadi!</strong> ${q.explanation}`;
+      document.getElementById("nextBtn").textContent =
+        currentIdx === activeQuestions.length - 1 ? "Natijani ko‘rish 🏆" : "Keyingi savol →";
+      document.getElementById("feedbackBar").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      currentIdx++;
+      if (currentIdx < activeQuestions.length) {
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById("progressFill").style.width = "100%";
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+
+      const accuracyPoints = score * 3.6;
+      const speedPoints = Math.round((timeBonusTotal / (activeQuestions.length * 25)) * 16);
+      const calculatedIq = Math.min(155, Math.round(85 + accuracyPoints + speedPoints));
+      lastIqResult = calculatedIq;
+
+      const entryId = Date.now();
+      lastEntryId = entryId;
+      saveRecord(entryId, player.name, player.age, calculatedIq, score);
+
+      const sorted = getRecords();
+      const myPlace = sorted.findIndex(r => r.id === entryId) + 1;
+      const leader = sorted[0];
+
+      document.getElementById("trophyIcon").textContent = myPlace === 1 ? "👑" : "🏆";
+      document.getElementById("rankTitleBadge").textContent =
+        myPlace === 1 ? "1-O‘RIN • OILA CHEMPIONI" : `HOZIR ${myPlace}-O‘RIN`;
+      document.getElementById("resultName").textContent = player.name;
+      document.getElementById("finalIqScore").textContent = calculatedIq;
+
+      if (myPlace === 1) {
+        document.getElementById("currentPlaceLabel").textContent = "👑 1-O‘RIN (BIRINCHI)";
+        document.getElementById("resultComment").textContent =
+          `Tabriklaymiz! Hozircha ${calculatedIq} IQ bilan jadvalda 1-o‘rindasiz!`;
+      } else {
+        const diff = leader.iq - calculatedIq;
+        document.getElementById("currentPlaceLabel").textContent = `${myPlace}-O‘RIN (${leader.name}dan -${diff} IQ)`;
+        document.getElementById("resultComment").textContent =
+          `1-o‘rinda ${leader.name} (${leader.iq} IQ) turibdi. Undan o‘tish uchun sizga ${diff + 1} IQ yetishmayapti!`;
+      }
+
+      document.getElementById("correctCount").textContent = `${score} / ${activeQuestions.length}`;
+      document.getElementById("accuracyRate").textContent =
+        Math.round((score / activeQuestions.length) * 100) + "%";
+      document.getElementById("avgTime").textContent =
+        (totalTimeSpent / activeQuestions.length).toFixed(1) + "s";
+
+      renderComparisonList(entryId);
+      playTone("win");
+    }
+
+    function getRecords() {
+      try {
+        return JSON.parse(localStorage.getItem("behruz_iq_records_v3")) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRecord(id, name, age, iq, correct) {
+      const records = getRecords();
+      records.push({
+        id,
+        name,
+        age,
+        iq,
+        correct,
+        total: activeQuestions.length,
+        date: new Date().toLocaleDateString("uz-UZ")
+      });
+      records.sort((a, b) => b.iq - a.iq);
+      localStorage.setItem("behruz_iq_records_v3", JSON.stringify(records));
+      renderLeaderboard();
+    }
+
+    function buildRowHtml(rec, index, topIq, highlightId = null) {
+      let medal = `#${index + 1}`;
+      let rowClass = "lb-row";
+      if (index === 0) {
+        medal = "👑 1-O‘RIN";
+        rowClass += " top-1";
+      } else if (index === 1) {
+        medal = "🥈 2-O‘RIN";
+        rowClass += " top-2";
+      } else if (index === 2) {
+        medal = "🥉 3-O‘RIN";
+        rowClass += " top-3";
+      }
+
+      if (highlightId && rec.id === highlightId) {
+        rowClass += " current-player";
+      }
+
+      const diffText = index === 0
+        ? `<span class="badge-first">1-O‘RIN</span>`
+        : `<span class="badge-diff">-${topIq - rec.iq} IQ</span>`;
+
+      return `
+        <div class="${rowClass}">
+          <div class="lb-rank">${medal}</div>
+          <div class="lb-user">
+            <strong>
+              ${rec.name}
+              ${rec.age ? `<span>(${rec.age} yosh)</span>` : ""}
+              ${highlightId && rec.id === highlightId ? `<em class="you-tag">SIZ</em>` : ""}
+            </strong>
+            <small>${rec.correct}/${rec.total || 15} to‘g‘ri • ${rec.date}</small>
+          </div>
+          <div class="lb-right">
+            ${diffText}
+            <div class="lb-iq">${rec.iq} <span>IQ</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderComparisonList(currentId) {
+      const records = getRecords();
+      const box = document.getElementById("resultComparisonList");
+      if (!records.length) return;
+      const topIq = records[0].iq;
+      box.innerHTML = records.map((rec, idx) => buildRowHtml(rec, idx, topIq, currentId)).join("");
+    }
+
+    function renderLeaderboard() {
+      const records = getRecords();
+      document.getElementById("recordBadge").textContent = records.length;
+      const list = document.getElementById("leaderboardList");
+
+      if (records.length === 0) {
+        list.innerHTML = `
+          <div class="empty-lb">
+            Hozircha hech kim test ishlamagan. Birinchi bo‘lib boshlang va 1-o‘rinni oling!
+          </div>
+        `;
+        return;
+      }
+
+      const topIq = records[0].iq;
+      list.innerHTML = records.map((rec, index) => buildRowHtml(rec, index, topIq, null)).join("");
+    }
+
+    function clearLeaderboard() {
+      localStorage.removeItem("behruz_iq_records_v3");
+      renderLeaderboard();
+    }
+
+    function resetToStart() {
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("startScreen").classList.remove("hidden");
+      document.getElementById("playerName").value = "";
+      document.getElementById("playerAge").value = "";
+      document.getElementById("copyNotice").classList.add("hidden");
+    }
+
+    function shareResult() {
+      const sorted = getRecords();
+      const place = sorted.findIndex(r => r.id === lastEntryId) + 1;
+      const leader = sorted[0];
+      const text =
+        `🧠 BEHRUZ IQ ARENA (15 savol)\n` +
+        `Ishtirokchi: ${player.name}\n` +
+        `IQ: ${lastIqResult} (${place}-o‘rin)\n` +
+        `1-o‘rin: ${leader.name} (${leader.iq} IQ)`;
+      navigator.clipboard?.writeText(text);
+      document.getElementById("copyNotice").classList.remove("hidden");
+    }
+
+    renderLeaderboard();
+  </script>
+</body>
+</html>
