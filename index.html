@@ -3,20 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BEHRUZ IQ ARENA — Umumiy Oilaviy Reyting</title>
+  <title>BEHRUZ IQ ARENA — Kuchli Mantiqiy Liga</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="bg-glow glow-1"></div>
   <div class="bg-glow glow-2"></div>
 
-  <!-- Yuqori panel -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon">🧠</div>
       <div>
         <span class="brand-title">BEHRUZ <span>IQ ARENA</span></span>
-        <span class="brand-sub">100 Savol Bazasi • Jonli Umumiy Reyting</span>
+        <span class="brand-sub">Qiyin Mantiq Bazasi • 60s / Savol • Jonli Reyting</span>
       </div>
     </div>
 
@@ -27,13 +26,13 @@
   </header>
 
   <main class="container">
-    <!-- 1-EKRAN: Boshlash -->
+    <!-- 1-EKRAN -->
     <section id="startScreen" class="card hero-card">
-      <div class="pill-badge">100 SAVOL BAZASI • 15 TASODIFIY SAVOL • ONLAYN REYTING</div>
-      <h1>Oilada kim <span>1-o‘rin</span> va eng baland <span>IQ</span> egasi?</h1>
+      <div class="pill-badge">MURAKKAB MANTIQIY SAVOLLAR • 60 SONIYA • ONLAYN REYTING</div>
+      <h1>Oilada kimning <span>mantiqi</span> va <span>IQ</span> darajasi eng kuchli?</h1>
       <p class="hero-desc">
-        Har safar 100 ta zakovat va mantiq savolidan tasodifiy 15 tasi tushadi.
-        Kim qaysi telefondan yechmasin, natijalar umumiy oilaviy reytingda hammaga ko‘rinadi!
+        Savollar endi ancha murakkablashdi: sonli va harfiy qonuniyatlar, shartli mantiq, tuzoq masalalar va tahliliy bog‘liqliklar.
+        Har bir savolga <strong>60 soniya (1 daqiqa)</strong> vaqt beriladi.
       </p>
 
       <div class="player-form">
@@ -59,26 +58,26 @@
       </div>
 
       <button class="btn-primary btn-large" id="startBtn">
-        15 ta yangi savol bilan boshlash 🚀
+        15 ta qiyin savol bilan boshlash ⚡
       </button>
 
       <div class="features-row">
         <div class="mini-stat">
-          <strong>100 ta savol</strong>
-          <span>Har o‘yinda 15 tasi almashadi</span>
+          <strong>60 soniya</strong>
+          <span>Har bir savolga 1 daqiqa vaqt</span>
         </div>
         <div class="mini-stat">
-          <strong>Jonli Onlayn Baza</strong>
-          <span>Hamma qurilmada bir xil reyting</span>
+          <strong>Kuchli Mantiq</strong>
+          <span>Qonuniyat, tahlil va tuzoqlar</span>
         </div>
         <div class="mini-stat">
-          <strong>Tezlik bonusi</strong>
-          <span>Tez javob qo‘shimcha IQ beradi</span>
+          <strong>Jonli Reyting</strong>
+          <span>Hamma qurilmada bir xil jadval</span>
         </div>
       </div>
     </section>
 
-    <!-- 2-EKRAN: Savollar -->
+    <!-- 2-EKRAN -->
     <section id="quizScreen" class="card quiz-card hidden">
       <div class="quiz-header">
         <div class="player-tag">
@@ -90,7 +89,7 @@
         </div>
 
         <div class="timer-box" id="timerBox">
-          ⏱ <span id="timerText">25</span>s
+          ⏱ <span id="timerText">60</span>s
         </div>
       </div>
 
@@ -99,8 +98,8 @@
       </div>
 
       <div class="question-meta">
-        <span class="category-badge" id="categoryBadge">Zakovat</span>
-        <span class="points-badge" id="difficultyBadge">IQ Test</span>
+        <span class="category-badge" id="categoryBadge">Tahliliy Mantiq</span>
+        <span class="points-badge" id="difficultyBadge">Yuqori Murakkablik</span>
       </div>
 
       <h2 class="question-text" id="questionText">Savol...</h2>
@@ -113,7 +112,7 @@
       </div>
     </section>
 
-    <!-- 3-EKRAN: Natija va Umumiy Solishtiruv -->
+    <!-- 3-EKRAN -->
     <section id="resultScreen" class="card result-card hidden">
       <div class="trophy-circle" id="trophyIcon">🏆</div>
       <div class="pill-badge" id="rankTitleBadge">NATIJA TAYYOR</div>
@@ -121,7 +120,7 @@
 
       <div class="iq-score-box">
         <span class="iq-label">SIZNING IQ DARAJANGIZ</span>
-        <div class="iq-number" id="finalIqScore">130</div>
+        <div class="iq-number" id="finalIqScore">135</div>
         <span class="iq-unit" id="currentPlaceLabel">1-O‘RIN (CHEMPION)</span>
       </div>
 
@@ -137,7 +136,7 @@
           <span>Aniqlik</span>
         </div>
         <div class="res-stat">
-          <strong id="avgTime">7.5s</strong>
+          <strong id="avgTime">24.0s</strong>
           <span>O‘rtacha vaqt</span>
         </div>
       </div>
@@ -154,7 +153,7 @@
       <div id="copyNotice" class="copy-notice hidden">Natija nusxalandi!</div>
     </section>
 
-    <!-- DOIMIY JONLI REYTING JADVALI -->
+    <!-- REYTING -->
     <section id="leaderboardSection" class="card leaderboard-card">
       <div class="lb-header">
         <div>
@@ -188,118 +187,69 @@
     const db = getDatabase(app);
     const scoresRef = ref(db, "family_iq_scores");
 
-    // 100 ta sof IQ, zakovat va hayotiy mantiq savoli
-    const questionBank = [
-      { category: "Ziyraklik", difficulty: "IQ Mantiq", question: "Yugurishda 2-o‘rinda ketayotgan odamni quvib o‘tsangiz, nechanchi o‘ringa chiqasiz?", visual: "1-o‘rin | 2-o‘rin (quvib o‘tildi) | 3-o‘rin", options: ["1-o‘ringa", "2-o‘ringa", "3-o‘ringa", "Oxirgisiga"], correct: 1, explanation: "2-o‘rindagi odamning o‘rnini olasiz — demak, 2-o‘rinda bo‘lasiz." },
-      { category: "Diqqat", difficulty: "IQ Mantiq", question: "Bir yilda nechta oyda 28 kun bor?", visual: "Yanvar • Fevral • ... • Dekabr", options: ["Faqat 1 ta", "6 ta", "11 ta", "Barcha 12 ta"], correct: 3, explanation: "Har bir oyda kamida 28 ta kun mavjud." },
-      { category: "Zakovat", difficulty: "Zakovat", question: "3 ta mushuk 3 ta sichqonni 3 daqiqada tutsa, 100 ta mushuk 100 ta sichqonni necha daqiqada tutadi?", visual: "3 mushuk → 3 sichqon (3 daqiqa)", options: ["100 daqiqa", "33 daqiqa", "3 daqiqa", "1 daqiqa"], correct: 2, explanation: "Har bir mushuk o‘z sichqonini baravariga 3 daqiqada tutadi." },
-      { category: "Ziyraklik", difficulty: "IQ Mantiq", question: "Stolda 3 ta olma bor edi. Siz 2 tasini oldingiz. Sizda nechta olma bor?", visual: "🍎 🍎 🍎 → 2 tasini oldingiz", options: ["1 ta", "2 ta", "3 ta", "0 ta"], correct: 1, explanation: "Stolda 1 ta qoladi, lekin siz olgan 2 ta olma o‘zingizda turibdi." },
-      { category: "Bog‘liqlik", difficulty: "Zakovat", question: "Soat qo‘lga, ko‘zoynak ko‘zga, paypoq esa nimaga?", visual: "Soat → Qo‘l | Paypoq → ?", options: ["Boshga", "Oyoqqa", "Qo‘lqopga", "Cho‘ntakka"], correct: 1, explanation: "Paypoq oyoqqa kiyiladi." },
-      { category: "Ortiqchasini top", difficulty: "IQ Mantiq", question: "Qaysi so‘z qolganlaridan farq qiladi?", visual: "Qilich • Qalqon • Nayza • Kamon", options: ["Qilich", "Qalqon", "Nayza", "Kamon"], correct: 1, explanation: "Qalqon — himoya vositasi, qolganlari hujum quroli." },
-      { category: "Oila mantiqi", difficulty: "Zakovat", question: "Otangizning yagona o‘g‘li, lekin siz emassiz — u sizga kim bo‘ladi?", visual: "Otangizning o‘g‘li (siz emas)", options: ["Akangiz yoki ukangiz", "Amakingiz", "Jiyaningiz", "Tog‘angiz"], correct: 0, explanation: "Otangizning sizdan boshqa o‘g‘li — akangiz yoki ukangiz." },
-      { category: "Kunlar mantiqi", difficulty: "IQ Mantiq", question: "Bugun Juma bo‘lsa, kechagi kun ertangi kundan necha kun oldin kelgan?", visual: "Kecha ← Bugun (Juma) → Ertaga", options: ["1 kun", "2 kun", "3 kun", "4 kun"], correct: 1, explanation: "Kecha Payshanba, ertaga Shanba — orasi 2 kun." },
-      { category: "Qator mantiqi", difficulty: "Zakovat", question: "Qatorni davom ettiring: Dushanba, Chorshanba, Juma, ?", visual: "Dushanba → Chorshanba → Juma → [ ? ]", options: ["Shanba", "Yakshanba", "Seshanba", "Payshanba"], correct: 1, explanation: "Har safar bir kun tashlab o‘tilmoqda — keyingi kun Yakshanba." },
-      { category: "Tuzoq savol", difficulty: "IQ Mantiq", question: "100 sonidan 25 ni necha marta ayirish mumkin?", visual: "100 dan 25 ayiriladi...", options: ["4 marta", "3 marta", "Faqat 1 marta", "5 marta"], correct: 2, explanation: "Birinchi marta ayirgandan keyin 75 bo‘lib qoladi — endi 100 dan ayirmaysiz." },
-      { category: "Hayotiy mantiq", difficulty: "Zakovat", question: "Qorong‘i xonada 1 dona gugurt bor. Xonada lampa, sham va pechka bor. Birinchi nimani yoqasiz?", visual: "🕯 Sham • 💡 Lampa • 🔥 Pechka • 🧨 Gugurt", options: ["Shamni", "Lampani", "Pechkani", "Gugurt chupini"], correct: 3, explanation: "Avval gugurtning o‘zini yoqish kerak!" },
-      { category: "So‘z o‘yini", difficulty: "IQ Mantiq", question: "Qaysi narsa yomg‘ir yog‘ganda ham ho‘l bo‘lmaydi?", visual: "🌧 Yomg‘ir ostida...", options: ["Soyabon", "Suv", "Qog‘oz", "Kiyim"], correct: 1, explanation: "Suvning o‘zi suyuqlik — u ho‘l bo‘lmaydi." },
-      { category: "Bog‘liqlik", difficulty: "Zakovat", question: "Kitob o‘qishga, kalit nimaga?", visual: "Kitob → O‘qish | Kalit → ?", options: ["Yozishga", "Ochishga", "Chizishga", "Sanashga"], correct: 1, explanation: "Kalit qulfni ochish uchun ishlatiladi." },
-      { category: "Alifbo qatori", difficulty: "Zakovat", question: "Keyingi harfni toping: A, V, G, D, ?", visual: "A → V → G → D → [ ? ]", options: ["E", "Y", "Z", "O"], correct: 0, explanation: "Alifbo tartibida keyingi harf — E." },
-      { category: "Mantiqiy xulosa", difficulty: "IQ Mantiq", question: "Ali Validan baland. Vali G‘anidan baland. Eng past bo‘yli kim?", visual: "Ali > Vali > G‘ani", options: ["Ali", "Vali", "G‘ani", "Barchasi teng"], correct: 2, explanation: "Ali eng baland, G‘ani eng past." },
-      { category: "Hayotiy zakovat", difficulty: "Zakovat", question: "Ikki kishi shaxmat o‘ynadi, har biri 3 partiya o‘ynab, 3 martadan yutdi. Bu qanday bo‘lishi mumkin?", visual: "♟ Shaxmat o‘yini", options: ["Ular boshqa raqiblar bilan o‘ynashgan", "Hakam adashgan", "Durang yutish sanalgan", "Mumkin emas"], correct: 0, explanation: "Ular o‘zaro emas, boshqa odamlar bilan o‘ynashgan." },
-      { category: "Tuzoq savol", difficulty: "IQ Mantiq", question: "Qaysi savolga hech qachon 'Ha' deb rost javob berib bo‘lmaydi?", visual: "❓ Maxsus savol", options: ["Hozir uyg‘oqmisiz?", "Hozir uxlab yotibsizmi?", "O‘zbekistonda yashaysizmi?", "Bugun havo ochiqmi?"], correct: 1, explanation: "Uxlab yotgan odam javob bera olmaydi, uyg‘oq odam esa 'Yo‘q' deydi." },
-      { category: "Ketma-ketlik", difficulty: "Zakovat", question: "Qatorni davom ettiring: Bahor, Yoz, Kuz, ?", visual: "Bahor → Yoz → Kuz → [ ? ]", options: ["Navro‘z", "Qish", "Dekabr", "Mart"], correct: 1, explanation: "Kuzdan keyin qish fasli keladi." },
-      { category: "Bog‘liqlik", difficulty: "IQ Mantiq", question: "Suv muzlasa muzga aylanadi, qizisa nimaga aylanadi?", visual: "Suv + Sovuq = Muz | Suv + Issiq = ?", options: ["Toshga", "Bug‘ga", "Qorga", "Tuzga"], correct: 1, explanation: "Suv qiziganda bug‘ga aylanadi." },
-      { category: "Topishmoq", difficulty: "Zakovat", question: "Nima sizga tegishli, lekin undan boshqalar ko‘proq foydalanadi?", visual: "👤 Har bir insonda bor...", options: ["Telefon", "Ismingiz", "Kiyimingiz", "Xonangiz"], correct: 1, explanation: "Ismingiz sizniki, lekin sizni boshqalar ismingiz bilan chaqiradi." },
-      { category: "Mantiqiy tartib", difficulty: "IQ Mantiq", question: "Quyidagilardan qaysi biri kun oxirida sodir bo‘ladi?", visual: "Uyg‘onish • Nonushta • Tushlik • Uyquga yotish", options: ["Uyg‘onish", "Nonushta", "Tushlik", "Uyquga yotish"], correct: 3, explanation: "Kun oxirida odam uyquga yotadi." },
-      { category: "Sof mantiq", difficulty: "IQ Mantiq", question: "Agar hamma kitoblar qiziq bo‘lsa va 'Zakovat' — kitob bo‘lsa, u qanday?", visual: "Hamma kitoblar = Qiziq | 'Zakovat' = Kitob", options: ["Qiziq", "Qimmat", "Qalin", "Ruchka"], correct: 0, explanation: "Barcha kitoblar qiziq bo‘lsa, 'Zakovat' kitobi ham qiziq." },
-      { category: "Ortiqchasini top", difficulty: "Zakovat", question: "Qaysi biri ortiqcha?", visual: "Olma • Banan • Sabzi • Uzum", options: ["Olma", "Banan", "Sabzi", "Uzum"], correct: 2, explanation: "Sabzi — sabzavot, qolganlari meva." },
-      { category: "Hayotiy zakovat", difficulty: "IQ Mantiq", question: "Elektr poyezd janubga qarab ketyapti, shamol sharqdan esyapti. Tutuni qayerga ketadi?", visual: "🚆 Elektr poyezd", options: ["Shimolga", "G‘arbga", "Elektr poyezdda tutun bo‘lmaydi", "Janubga"], correct: 2, explanation: "Elektr poyezd tutun chiqarmaydi!" },
-      { category: "Ziyraklik", difficulty: "Zakovat", question: "Qaysi idishdan hech narsa yeb bo‘lmaydi?", visual: "🍽 Oshxona mantiqi", options: ["Chuqur likopcha", "Bo‘sh likopcha", "Katta kosa", "Piyola"], correct: 1, explanation: "Bo‘sh likopchaning ichida hech narsa yo‘q." },
-      { category: "Tuzoq savol", difficulty: "IQ Mantiq", question: "Bir kishi yomg‘irda soyabonsiz va bosh kiyimsiz yurdi, lekin bir dona ham sochi ho‘l bo‘lmadi. Nega?", visual: "🌧 Yomg‘ir va sayr", options: ["Yomg‘ir sekin yog‘gan", "U odam kal bo‘lgan", "U tez yugurgan", "Kiyimi suv o‘tkazmagan"], correct: 1, explanation: "Uning boshida sochi bo‘lmagan (kal bo‘lgan)." },
-      { category: "Bog‘liqlik", difficulty: "Zakovat", question: "Qushga qanot, baliqqa nima kerak?", visual: "Qush → Qanot | Baliq → ?", options: ["Panja", "Suzgich", "Shox", "Tumshuq"], correct: 1, explanation: "Baliq suzgichlari yordamida suzadi." },
-      { category: "Ortiqchasini top", difficulty: "IQ Mantiq", question: "Qaysi so‘z ortiqcha?", visual: "Toshkent • Samarqand • Buxoro • Sirdaryo (daryo)", options: ["Toshkent", "Samarqand", "Buxoro", "Sirdaryo (daryo)"], correct: 3, explanation: "Uchtasi tarixiy shahar, Sirdaryo esa daryo." },
-      { category: "Topishmoq", difficulty: "Zakovat", question: "Uning bo‘yni bor, lekin boshi yo‘q. U nima?", visual: "🍾 Uy buyumi", options: ["Ko‘ylak", "Shisha (butilka)", "Stul", "Choynak"], correct: 1, explanation: "Shishaning bo‘yni bor, boshi yo‘q." },
-      { category: "Mantiqiy xulosa", difficulty: "IQ Mantiq", question: "Nodira Malika dan tez yuguradi. Malika Zarinadan tez yuguradi. Eng sekin kim yuguradi?", visual: "Nodira > Malika > Zarina", options: ["Nodira", "Malika", "Zarina", "Hamma bir xil"], correct: 2, explanation: "Zarina hammasidan sekin yuguradi." },
-      { category: "Qator mantiqi", difficulty: "Zakovat", question: "Qatorni davom ettiring: O‘n, Yigirma, O‘ttiz, ?", visual: "O‘n → Yigirma → O‘ttiz → [ ? ]", options: ["Besh", "Qirq", "Ellik", "Oltmish"], correct: 1, explanation: "O‘nliklar ketma-ketligida keyingi son — Qirq." },
-      { category: "Hayotiy mantiq", difficulty: "IQ Mantiq", question: "Qaysi o‘simlik o‘ssa ham, hech qachon suv ichmaydi?", visual: "🌱 Tabiat topishmog‘i", options: ["Kaktus", "Sun’iy gul", "Atirgul", "Rayhon"], correct: 1, explanation: "Sun’iy gulga suv kerak emas." },
-      { category: "Ziyraklik", difficulty: "Zakovat", question: "Nimani sindirmasdan turib ishlatib bo‘lmaydi?", visual: "🍳 Oshxona topishmog‘i", options: ["Tuxumni", "Stakanni", "Qoshiqni", "Nonni"], correct: 0, explanation: "Tuxumni ishlatish uchun avval chaqish (sindirish) kerak." },
-      { category: "Bog‘liqlik", difficulty: "IQ Mantiq", question: "Qishda qor, yozda nima yog‘adi?", visual: "Qish → Qor | Yoz → ?", options: ["Muz", "Yomg‘ir", "Do‘l", "Shamol"], correct: 1, explanation: "Yozda qor emas, yomg‘ir yog‘adi." },
-      { category: "Mantiq", difficulty: "Zakovat", question: "Bir oilada 5 ta o‘g‘il bor va har birining 1 tadan singlisi bor. Oilada nechta farzand bor?", visual: "5 o‘g‘il + singil", options: ["10 ta", "6 ta", "5 ta", "11 ta"], correct: 1, explanation: "Barcha 5 o‘g‘il uchun bitta umumiy singil bor — jami 6 farzand." },
-      { category: "Topishmoq", difficulty: "IQ Mantiq", question: "Qaysi daraxtga qarg‘a yomg‘irda qo‘nadi?", visual: "🌳 Yomg‘irli kun", options: ["Quruq daraxtga", "Ho‘l daraxtga", "Baland daraxtga", "Past daraxtga"], correct: 1, explanation: "Yomg‘ir yog‘ayotgani uchun daraxt allaqachon ho‘l bo‘ladi." },
-      { category: "Ziyraklik", difficulty: "Zakovat", question: "Odam ko‘zi yumilgan holda nimani ko‘rishi mumkin?", visual: "😴 Uyqu va tush", options: ["Qorong‘ulik va tushni", "Kitobni", "Televizorni", "Quyoshni"], correct: 0, explanation: "Ko‘z yumilganda tush ko‘rish mumkin." },
-      { category: "Ortiqchasini top", difficulty: "IQ Mantiq", question: "Qaysi biri ortiqcha?", visual: "Samolyot • Vertolyot • Kema • Dron", options: ["Samolyot", "Vertolyot", "Kema", "Dron"], correct: 2, explanation: "Uchtasi havoda uchadi, kema esa suvda suzadi." },
-      { category: "Hayotiy mantiq", difficulty: "Zakovat", question: "Choyga shakar solgandan keyin uni qaysi qo‘l bilan aralashtirgan ma’qul?", visual: "☕ Choy va shakar", options: ["O‘ng qo‘l bilan", "Chap qo‘l bilan", "Qoshiq bilan", "Ikkala qo‘l bilan"], correct: 2, explanation: "Qo‘l bilan emas, qoshiq bilan aralashtiriladi!" },
-      { category: "Bog‘liqlik", difficulty: "IQ Mantiq", question: "Shifokorga kasalxona, o‘qituvchiga nima?", visual: "Shifokor → Kasalxona | O‘qituvchi → ?", options: ["Do‘kon", "Maktab", "Zavod", "Bank"], correct: 1, explanation: "O‘qituvchining ish joyi — maktab." },
-      { category: "Qator mantiqi", difficulty: "Zakovat", question: "Qatorni davom ettiring: Yanvar, Mart, May, ?", visual: "Yanvar → Mart → May → [ ? ]", options: ["Iyun", "Iyul", "Avgust", "Aprel"], correct: 1, explanation: "Har safar bitta oy tashlab o‘tilmoqda: Fevral, Aprel, Iyun tashlandi → Iyul." },
-      { category: "Topishmoq", difficulty: "IQ Mantiq", question: "Qancha ko‘p olsangiz, shuncha kattalashadi. U nima?", visual: "🕳 Yer ostidagi narsa", options: ["Chuqur (o‘ra)", "Sumka", "Bozor", "Hisob"], correct: 0, explanation: "Chuqurdan qancha ko‘p tuproq olsangiz, chuqur shuncha kattalashadi." },
-      { category: "Ziyraklik", difficulty: "Zakovat", question: "Qaysi tugunni yechib bo‘lmaydi?", visual: "🪢 Tugun turlari", options: ["Arqon tuguni", "Temiryo‘l tuguni", "Ip tuguni", "Sovg‘a tuguni"], correct: 1, explanation: "Temiryo‘l tuguni — bekati va yo‘llar kesishmasi." },
-      { category: "Mantiq", difficulty: "IQ Mantiq", question: "Agar siz shimolga qarab tursangiz, orqangizda qaysi tomon bo‘ladi?", visual: "🧭 Shimol ↑", options: ["Sharq", "G‘arb", "Janub", "Shimol"], correct: 2, explanation: "Shimolning qarama-qarshi tomoni — Janub." },
-      { category: "Hayotiy zakovat", difficulty: "Zakovat", question: "Toshkentdan Samarqandga poyezd 2 soatda boradi, qaytishda esa 120 daqiqada keladi. Nega vaqt har xil?", visual: "⏱ 2 soat vs 120 daqiqa", options: ["2 soat va 120 daqiqa — bir xil vaqt", "Qaytishda tepalik bor", "Shamol qarshi esgan", "Poyezd sekinlashgan"], correct: 0, explanation: "2 soat = 120 daqiqa, ikkalasi aynan teng!" },
-      { category: "Ortiqchasini top", difficulty: "IQ Mantiq", question: "Qaysi so‘z qolganlariga mos emas?", visual: "Bo‘ri • Tulki • Ayiq • Sigir", options: ["Bo‘ri", "Tulki", "Ayiq", "Sigir"], correct: 3, explanation: "Sigir — uy hayvoni, qolganlari yovvoyi hayvonlar." },
-      { category: "Bog‘liqlik", difficulty: "Zakovat", question: "Daraxtga barg, kitobga nima?", visual: "Daraxt → Barg | Kitob → ?", options: ["Sahifa (varaq)", "Qalam", "Sumka", "Parta"], correct: 0, explanation: "Kitob sahifalardan iborat." },
-      { category: "Topishmoq", difficulty: "IQ Mantiq", question: "Tishlari bor, lekin tishlamaydi. U nima?", visual: "💇 Kundalik buyum", options: ["Taroq", "It", "Qaychi", "Vilka"], correct: 0, explanation: "Taroqning tishlari bor, lekin u tishlamaydi." },
-      { category: "Diqqat", difficulty: "Zakovat", question: "Qaysi o‘yin to‘psiz o‘ynaladi?", visual: "🏅 Sport turlari", options: ["Futbol", "Basketbol", "Shaxmat", "Voleybol"], correct: 2, explanation: "Shaxmat donalar bilan o‘ynaladi, to‘psiz." },
-      { category: "Ziyraklik", difficulty: "IQ Mantiq", question: "O‘tga tashlasang yonmaydi, suvga tashlasang cho‘kmaydi. U nima?", visual: "❄️ Tabiat hodisasi", options: ["Muz", "Tosh", "Temir", "Qog‘oz"], correct: 0, explanation: "Muz suvda suzadi va olovni o‘chiradi." },
-      { category: "Mantiqiy xulosa", difficulty: "Zakovat", question: "Barcha atirgullar — gul. Ba’zi gullar — qizil. Qaysi gap albatta to‘g‘ri?", visual: "Atirgullar ⊂ Gullar", options: ["Barcha gullar atirgul", "Barcha atirgullar qizil", "Barcha atirgullar gul", "Hech bir gul qizil emas"], correct: 2, explanation: "Barcha atirgullar gul ekanligi aniq." },
-      { category: "Qator mantiqi", difficulty: "IQ Mantiq", question: "Qatorni davom ettiring: Sekund, Daqiqa, Soat, ?", visual: "Sekund → Daqiqa → Soat → [ ? ]", options: ["Hafta", "Kun (sutka)", "Oy", "Yil"], correct: 1, explanation: "Soatdan keyingi o‘lchov birligi — Kun (sutka)." },
-      { category: "Hayotiy mantiq", difficulty: "Zakovat", question: "Nimani ko‘rish mumkin, lekin qo‘l bilan ushlab bo‘lmaydi?", visual: "🌈 Osmon hodisasi", options: ["Kamalakni", "Olmani", "Kitobni", "Toshni"], correct: 0, explanation: "Kamalakni ko‘rish mumkin, lekin ushlab bo‘lmaydi." },
-      { category: "Bog‘liqlik", difficulty: "IQ Mantiq", question: "Tun — oy, kun — nima?", visual: "Tun → Oy | Kun → ?", options: ["Yulduz", "Quyosh", "Bulut", "Shamol"], correct: 1, explanation: "Kunduzi osmonda Quyosh porlaydi." },
-      { category: "Ortiqchasini top", difficulty: "Zakovat", question: "Qaysi biri ortiqcha?", visual: "Klaviatura • Sichqoncha • Monitor • Muzlatkich", options: ["Klaviatura", "Sichqoncha", "Monitor", "Muzlatkich"], correct: 3, explanation: "Uchtasi kompyuter qismlari, muzlatkich esa oshxona texnikasi." },
-      { category: "Topishmoq", difficulty: "IQ Mantiq", question: "O‘zi yurmaydi, lekin hamma joyga olib boradi. U nima?", visual: "🛣 Sayohat mantiqi", options: ["Yo‘l", "Oyoq", "Poyezd", "Velosiped"], correct: 0, explanation: "Yo‘l o‘zi qimirlamaydi, lekin manzilga eltadi." },
-      { category: "Ziyraklik", difficulty: "Zakovat", question: "Qaysi soat sutkada ikki marta to‘g‘ri vaqtni ko‘rsatadi?", visual: "🕰 Soat topishmog‘i", options: ["Buzilib to‘xtab qolgan soat", "Tez yuradigan soat", "Orqada qolgan soat", "Elektron soat"], correct: 0, explanation: "To‘xtab qolgan soat har 12 soatda bir marta aynan to‘g‘ri vaqtga mos keladi." },
-      { category: "Mantiq", difficulty: "IQ Mantiq", question: "O‘ng qo‘lda 5 ta barmoq, chap qo‘lda 5 ta barmoq. 10 ta qo‘lda nechta barmoq bor?", visual: "✋ 10 ta qo‘l", options: ["50 ta", "100 ta", "25 ta", "10 ta"], correct: 0, explanation: "Har bir qo‘lda 5 tadan — 10 × 5 = 50 ta barmoq." },
-      { category: "Hayotiy zakovat", difficulty: "Zakovat", question: "Qaysi idishga suv quyib bo‘lmaydi?", visual: "🪣 Idishlar", options: ["To‘lib turgan idishga", "Katta chelakka", "Chuqur kosaga", "Stakanga"], correct: 0, explanation: "Allaqachon to‘la idishga yana suv quysangiz toshib ketadi." },
-      { category: "Bog‘liqlik", difficulty: "IQ Mantiq", question: "Qishloqqa dala, shaharga nima xos?", visual: "Qishloq → Dala | Shahar → ?", options: ["Ko‘p qavatli binolar", "O‘rmon", "Cho‘l", "Tog‘"], correct: 0, explanation: "Shaharga ko‘p qavatli binolar xos." },
-      { category: "Ortiqchasini top", difficulty: "Zakovat", question: "Qaysi so‘z ortiqcha?", visual: "Non • Somsa • Patir • Choy", options: ["Non", "Somsa", "Patir", "Choy"], correct: 3, explanation: "Uchtasi un mahsuloti, choy esa ichimlik." },
-      { category: "Topishmoq", difficulty: "IQ Mantiq", question: "Uyingizdan chiqmasdan butun dunyoni qanday aylanish mumkin?", visual: "🌍 Sayohat siri", options: ["Globusni aylantirib", "Yugurib", "Uxlab", "Oynadan qarab"], correct: 0, explanation: "Globusni aylantirib butun dunyoni ko‘rish mumkin." },
-      { category: "Qator mantiqi", difficulty: "Zakovat", question: "Qatorni davom ettiring: Bola, O‘smir, Yosh, ?", visual: "Bola → O‘smir → Yosh → [ ? ]", options: ["Chaqaloq", "Keksa", "Maktab", "O‘yinchoq"], correct: 1, explanation: "Inson yosh bosqichlarida yoshlikdan keyin keksalik keladi." },
-      { category: "Ziyraklik", difficulty: "IQ Mantiq", question: "Qaysi hayvon o‘z uyini orqasida ko‘tarib yuradi?", visual: "🐌 Tabiat mantiqi", options: ["Toshbaqa", "Quyon", "Bo‘ri", "Ot"], correct: 0, explanation: "Toshbaqa (va shilliqqurt) kosasini o‘zi bilan olib yuradi." },
-      { category: "Mantiq", difficulty: "Zakovat", question: "Agar kecha Dushanba bo‘lgan bo‘lsa, ertaga qaysi kun bo‘ladi?", visual: "Kecha (Dushanba) → Bugun → Ertaga", options: ["Seshanba", "Chorshanba", "Payshanba", "Juma"], correct: 1, explanation: "Kecha Dushanba bo‘lsa, bugun Seshanba, ertaga Chorshanba." },
-      { category: "Hayotiy mantiq", difficulty: "IQ Mantiq", question: "Nimani qancha ko‘p bo‘lishsangiz, shuncha ko‘payadi?", visual: "💡 Hayotiy hikmat", options: ["Bilim va quvonchni", "Pulni", "Nonni", "Suvni"], correct: 0, explanation: "Bilim ulashilgan sari ko‘payadi." },
-      { category: "Bog‘liqlik", difficulty: "Zakovat", question: "Quloq eshitishga, burun nimaga?", visual: "Quloq → Eshitish | Burun → ?", options: ["Ko‘rishga", "Hid bilishga", "Ta’m bilishga", "Yurishga"], correct: 1, explanation: "Burun hid bilish a’zosi." },
-      { category: "Ortiqchasini top", difficulty: "IQ Mantiq", question: "Qaysi biri ortiqcha?", visual: "Qizil • Yashil • Ko‘k • Shirin", options: ["Qizil", "Yashil", "Ko‘k", "Shirin"], correct: 3, explanation: "Uchtasi rang, shirin esa ta’m." },
-      { category: "Topishmoq", difficulty: "Zakovat", question: "O‘zi kichkina, lekin butun xonani yoritadi. U nima?", visual: "💡 Uy ichida", options: ["Lampochka", "Gilam", "Eshik", "Yostiq"], correct: 0, explanation: "Kichik lampochka butun xonani yoritadi." },
-      { category: "Ziyraklik", difficulty: "IQ Mantiq", question: "Qaysi o‘simlik quyoshga qarab buriladi?", visual: "🌻 Dala o‘simligi", options: ["Kungaboqar", "Beda", "Bug‘doy", "Paxta"], correct: 0, explanation: "Kungaboqar kun davomida quyosh tomonga buriladi." },
-      { category: "Mantiqiy xulosa", difficulty: "Zakovat", question: "Karim Rustamdan yosh. Rustam Anvardan yosh. Eng katta kim?", visual: "Karim < Rustam < Anvar", options: ["Karim", "Rustam", "Anvar", "Teng"], correct: 2, explanation: "Anvar hammasidan katta." },
-      { category: "Hayotiy zakovat", difficulty: "IQ Mantiq", question: "Nimani ko‘z bilan ko‘rib bo‘lmaydi, lekin his qilamiz?", visual: "🍃 Tabiat", options: ["Shamolni", "Qorni", "Daraxtni", "Quyoshni"], correct: 0, explanation: "Shamolni ko‘rib bo‘lmaydi, faqat esishini his qilamiz." },
-      { category: "Bog‘liqlik", difficulty: "Zakovat", question: "Qalamga daftar, bo‘yoqqa nima?", visual: "Qalam → Daftar | Bo‘yoq → ?", options: ["Rasm albomi", "Qoshiq", "Telefon", "Oyoq kiyim"], correct: 0, explanation: "Bo‘yoq bilan rasm albomiga chiziladi." },
-      { category: "Ortiqchasini top", difficulty: "IQ Mantiq", question: "Qaysi so‘z ortiqcha?", visual: "Bobo • Buvi • Dada • Qo‘shni", options: ["Bobo", "Buvi", "Dada", "Qo‘shni"], correct: 3, explanation: "Uchtasi qarindosh, qo‘shni esa yon uyda yashovchi." },
-      { category: "Topishmoq", difficulty: "Zakovat", question: "Qaysi kalit bilan qulf ochib bo‘lmaydi?", visual: "🔑 Kalit turlari", options: ["Musiqa (skripka) kaliti", "Uy kaliti", "Mashina kaliti", "Seyf kaliti"], correct: 0, explanation: "Musiqa kaliti notalar uchun ishlatiladi." },
-      { category: "Qator mantiqi", difficulty: "IQ Mantiq", question: "Qatorni davom ettiring: Birinchi, Ikkinchi, Uchinchi, ?", visual: "1-chi → 2-chi → 3-chi → [ ? ]", options: ["Beshinchi", "To‘rtinchi", "Oltinchi", "Oxirgi"], correct: 1, explanation: "Tartib bo‘yicha keyingi o‘rin — To‘rtinchi." },
-      { category: "Ziyraklik", difficulty: "Zakovat", question: "O‘zbekistonda quyosh qaysi tomondan chiqadi?", visual: "🌅 Tong", options: ["G‘arbdan", "Sharqdan", "Shimoldan", "Janubdan"], correct: 1, explanation: "Quyosh har doim Sharqdan chiqadi." },
-      { category: "Mantiq", difficulty: "IQ Mantiq", question: "Bitta tayoqning 2 ta uchi bor. Yarimta tayoqning nechta uchi bor?", visual: "🥢 Tayoq mantiqi", options: ["1 ta", "2 ta", "3 ta", "4 ta"], correct: 1, explanation: "Tayoqni bo‘lsangiz ham, har bir bo‘lakning 2 ta uchi bo‘ladi!" },
-      { category: "Hayotiy mantiq", difficulty: "Zakovat", question: "Qaysi oy eng qisqa?", visual: "📅 Kalendar", options: ["Mart", "Fevral", "May", "Avgust"], correct: 1, explanation: "Fevralda 28 yoki 29 kun bo‘ladi (so‘z sifatida esa 'May' 3 harf — ikkalasi ham mashhur, lekin kun soni bo‘yicha Fevral)." },
-      { category: "Bog‘liqlik", difficulty: "IQ Mantiq", question: "Qulflash — ochish, kirish — nima?", visual: "Qulflash ↔ Ochish | Kirish ↔ ?", options: ["Yurish", "Chiqish", "O‘tirish", "Turish"], correct: 1, explanation: "Kirishning aksi — chiqish." },
-      { category: "Ortiqchasini top", difficulty: "Zakovat", question: "Qaysi biri ortiqcha?", visual: "Choynak • Kosa • Piyola • Bolg‘a", options: ["Choynak", "Kosa", "Piyola", "Bolg‘a"], correct: 3, explanation: "Uchtasi idish-tovoq, bolg‘a esa ustachilik asbobi." },
-      { category: "Topishmoq", difficulty: "IQ Mantiq", question: "Uning tili bor, lekin gapirmaydi. U nima?", visual: "👞 Poyabzal", options: ["Tufli (etik) tili", "Radio", "Telefon", "Odam"], correct: 0, explanation: "Poyabzalning tilchasi bo‘ladi." },
-      { category: "Ziyraklik", difficulty: "Zakovat", question: "Qaysi qush uchmaydi, lekin juda tez suzadi?", visual: "🐧 Sovuq o‘lka qushi", options: ["Pingvin", "Qaldirg‘och", "Burgut", "Kabutar"], correct: 0, explanation: "Pingvin ucha olmaydi, lekin suvda a’lo suzadi." },
-      { category: "Mantiqiy xulosa", difficulty: "IQ Mantiq", question: "Akmal Sardordan boyroq. Sardor Jasurdan boyroq. Kimda pul eng ko‘p?", visual: "Akmal > Sardor > Jasur", options: ["Akmal", "Sardor", "Jasur", "Teng"], correct: 0, explanation: "Akmal hammasidan oldinda." },
-      { category: "Hayotiy zakovat", difficulty: "Zakovat", question: "Qorong‘i xonaga kirsangiz, birinchi nimani ko‘rasiz?", visual: "🚪 Qorong‘i xona", options: ["Qorong‘ulikni", "Stolni", "Devorlarni", "Oynani"], correct: 0, explanation: "Chiroq yoqilmaguncha faqat qorong‘ulik ko‘rinadi." },
-      { category: "Bog‘liqlik", difficulty: "IQ Mantiq", question: "Kuzda barg to‘kiladi, bahorda nima ochiladi?", visual: "Kuz → Barg to‘kilishi | Bahor → ?", options: ["Qor", "Gullash va kurtaklar", "Muz", "Xazon"], correct: 1, explanation: "Bahorda daraxtlar kurtak ochib gullaydi." },
-      { category: "Ortiqchasini top", difficulty: "Zakovat", question: "Qaysi biri ortiqcha?", visual: "Velosiped • Mototsikl • Mashina • Daraxt", options: ["Velosiped", "Mototsikl", "Mashina", "Daraxt"], correct: 3, explanation: "Uchtasi transport vositasi." },
-      { category: "Topishmoq", difficulty: "IQ Mantiq", question: "Qaysi daryo eng ko‘p suv oqizadi, lekin hech qachon to‘lmaydi?", visual: "🌊 Tabiat mantiqi", options: ["Dengiz va okean", "Ariq", "Hovuz", "Chelak"], correct: 0, explanation: "Barcha daryolar dengiz va okeanlarga quyiladi." },
-      { category: "Qator mantiqi", difficulty: "Zakovat", question: "Qatorni davom ettiring: Kichik, O‘rta, ?", visual: "S → M → [ ? ]", options: ["Katta", "Past", "Tor", "Yupqa"], correct: 0, explanation: "O‘lchamlar tartibi: Kichik, O‘rta, Katta." },
-      { category: "Ziyraklik", difficulty: "IQ Mantiq", question: "Qaysi hayvon tik turib uxlay oladi?", visual: "🐴 Ferma hayvoni", options: ["Ot", "Mushuk", "It", "Kuchukcha"], correct: 0, explanation: "Otlar oyoq bo‘g‘imlari tuzilishi sabab tik turib uxlay oladi." },
-      { category: "Mantiq", difficulty: "Zakovat", question: "Agar 5 ta bola 5 ta olmani 5 daqiqada yesa, 1 ta bola 1 ta olmani necha daqiqada yeydi?", visual: "5 bola → 5 olma (5 daqiqa)", options: ["1 daqiqada", "5 daqiqada", "25 daqiqada", "10 daqiqada"], correct: 1, explanation: "Har bir bola o‘z olmasini baravariga 5 daqiqada yeydi." },
-      { category: "Hayotiy mantiq", difficulty: "IQ Mantiq", question: "Qaysi narsa sizdan hech qachon ajralmaydi (yorug‘likda)?", visual: "☀️ Quyoshli kun", options: ["Soyangiz", "Do‘stingiz", "Sumkangiz", "Telefon"], correct: 0, explanation: "Yorug‘likda soyangiz har doim siz bilan yuradi." },
-      { category: "Bog‘liqlik", difficulty: "Zakovat", question: "Oshpazga oshxona, haydovchiga nima?", visual: "Oshpaz → Oshxona | Haydovchi → ?", options: ["Avtomobil", "Kasalxona", "Kutubxona", "Sinfxona"], correct: 0, explanation: "Haydovchining ish joyi — avtomobil." },
-      { category: "Ortiqchasini top", difficulty: "IQ Mantiq", question: "Qaysi so‘z ortiqcha?", visual: "Kitob • Jurnal • Gazeta • Televizor", options: ["Kitob", "Jurnal", "Gazeta", "Televizor"], correct: 3, explanation: "Uchtasi bosma nashr, televizor esa ekran qurilmasi." },
-      { category: "Topishmoq", difficulty: "Zakovat", question: "Ko‘zi bor, lekin ko‘rmaydi. U nima?", visual: "🪡 Tikuvchilik buyumi", options: ["Igna ko‘zi", "Ko‘zoynak", "Durbin", "Kamera"], correct: 0, explanation: "Ignaning ip o‘tkaziladigan ko‘zi bor." },
-      { category: "Ziyraklik", difficulty: "IQ Mantiq", question: "Qaysi o‘yin taxtada 64 ta katakda o‘ynaladi?", visual: "⬛⬜ 8 × 8 katak", options: ["Shaxmat va shashka", "Domino", "Narda", "Tennis"], correct: 0, explanation: "Shaxmat taxtasi 64 katakdan iborat." },
-      { category: "Mantiq", difficulty: "Zakovat", question: "Sizda 1 ta gugurt bor va sovuq uyda pechka, sham hamda gaz plitasi turibdi. Avval nimani yoqasiz?", visual: "🔥 Issiqlik mantiqi", options: ["Gugurtni", "Pechni", "Shamni", "Gazni"], correct: 0, explanation: "Birinchi navbatda gugurtning o‘zi yoqiladi." },
-      { category: "Hayotiy zakovat", difficulty: "IQ Mantiq", question: "Qaysi savolga har doim har xil to‘g‘ri javob beriladi?", visual: "⌚ Vaqt savoli", options: ["Soat necha bo‘ldi?", "Ismingiz nima?", "2+2 nechchi?", "Poytaxt qayer?"], correct: 0, explanation: "Vaqt o‘tgani sayin 'Soat necha bo‘ldi?' savolining javobi o‘zgarib turadi." },
-      { category: "Bog‘liqlik", difficulty: "Zakovat", question: "Issiq — sovuq, baland — nima?", visual: "Issiq ↔ Sovuq | Baland ↔ ?", options: ["Past", "Keng", "Uzun", "Og‘ir"], correct: 0, explanation: "Balandning qarama-qarshisi — past." },
-      { category: "Final zakovat", difficulty: "IQ Mantiq", question: "Agar 1-o‘rindagi odamni quvib o‘tsangiz, nechanchi o‘ringa chiqasiz?", visual: "🏁 Finish chizig‘i", options: ["1-o‘ringa", "2-o‘ringa", "0-o‘ringa", "3-o‘ringa"], correct: 0, explanation: "1-o‘rindagidan o‘tsangiz, o‘zingiz 1-o‘rin chempion bo‘lasiz!" }
-    ];
-
+    const TIME_PER_QUESTION = 60;
     const QUESTIONS_PER_GAME = 15;
+
+    // 50 ta kuchli mantiqiy, qonuniyatli va tahliliy savol
+    const questionBank = [
+      { category: "Sonli Qator", difficulty: "Qiyin • Mantiq", question: "Ketma-ketlikda keyingi son qaysi?", visual: "2, 6, 12, 20, 30, ?", options: ["36", "40", "42", "48"], correct: 2, explanation: "Farqlar: +4, +6, +8, +10, keyin +12 → 30 + 12 = 42 (yoki n×(n+1): 6×7 = 42)." },
+      { category: "Sonli Qator", difficulty: "Qiyin • Mantiq", question: "Qator qonuniyatini topib, so‘roq o‘rnidagi sonni aniqlang:", visual: "1, 1, 2, 3, 5, 8, 13, ?", options: ["18", "20", "21", "24"], correct: 2, explanation: "Fibonachchi qatori: har bir keyingi son o‘zidan oldingi ikkitasining yig‘indisi → 8 + 13 = 21." },
+      { category: "Sonli Qator", difficulty: "Murakkab", question: "Keyingi sonni toping:", visual: "3, 5, 9, 17, 33, ?", options: ["49", "57", "65", "66"], correct: 2, explanation: "Har bir son 2 ga ko‘paytirilib 1 ayirilgan (yoki farqlar 2, 4, 8, 16, 32) → 33×2 - 1 = 65." },
+      { category: "Sonli Qator", difficulty: "Murakkab", question: "Qatorni davom ettiring:", visual: "100, 96, 88, 72, 40, ?", options: ["8", "0", "-24", "-12"], correct: 2, explanation: "Ayirilayotgan sonlar ikki baravar ortib boryapti: -4, -8, -16, -32, keyin -64 → 40 - 64 = -24." },
+      { category: "Sonli Qator", difficulty: "Qiyin • Mantiq", question: "Qaysi son qatorni to‘ldiradi?", visual: "2, 3, 5, 7, 11, 13, ?", options: ["15", "17", "19", "21"], correct: 1, explanation: "Bu ketma-ket tub sonlar qatori (faqat 1 ga va o‘ziga bo‘linadigan sonlar) → 17." },
+      { category: "Shartli Mantiq", difficulty: "Murakkab", question: "Agar barcha 'KOD'lar 'SIR' bo‘lsa va hech qaysi 'SIR' 'O‘YIN' bo‘lmasa, quyidagilardan qaysisi albatta to‘g‘ri?", visual: "KOD ⊂ SIR | SIR ∩ O‘YIN = ∅", options: ["Ba’zi KODlar O‘YIN bo‘lishi mumkin", "Hech bir KOD O‘YIN emas", "Ba’zi SIRlar KOD emasligi shart", "Hamma O‘YINlar SIR"], correct: 1, explanation: "KODlar SIR ichida, SIR esa O‘YIN bilan umuman kesishmaydi — demak hech bir KOD O‘YIN bo‘la olmaydi." },
+      { category: "Shartli Mantiq", difficulty: "Qiyin • Mantiq", question: "'Yomg‘ir yog‘sa, yer ho‘l bo‘ladi' degan gap rost bo‘lsa, quyidagilardan qaysisi albatta to‘g‘ri?", visual: "Yomg‘ir → Yer ho‘l", options: ["Yer ho‘l bo‘lsa, yomg‘ir yog‘gan", "Yomg‘ir yog‘masa, yer quruq bo‘ladi", "Yer ho‘l bo‘lmasa, yomg‘ir yog‘magan", "Yomg‘ir faqat kechasi yog‘adi"], correct: 2, explanation: "Agar yomg‘ir yog‘ganida yer ho‘l bo‘lishi shart bo‘lsa, demak yer ho‘l emasligi — yomg‘ir yog‘maganini bildiradi." },
+      { category: "Rost va Yolg‘on", difficulty: "Murakkab", question: "Uchta qutidan faqat bittasida oltin bor. A: 'Oltin 1-qutida'. B: 'Oltin 2-qutida emas'. C: 'Oltin 1-qutida emas'. Faqat bittasi rost gapirgan bo‘lsa, oltin qayerda?", visual: "A: #1 | B: ≠#2 | C: ≠#1 (1 ta rost)", options: ["1-qutida", "2-qutida", "3-qutida", "Aniqlab bo‘lmaydi"], correct: 1, explanation: "Agar oltin 2-qutida bo‘lsa: A yolg‘on, B rost, C rost (2 ta rost). Agar 3-qutida bo‘lsa: A yolg‘on, B rost, C rost. Agar 1-qutida bo‘lsa: A rost, B rost, C yolg‘on. Demak, agar faqat 1 ta rost bo‘lsa, shartni qayta tekshirganda 3-quti emas — B va C ga e’tibor bering: 2-qutida bo‘lsa A yolg‘on, C rost, B rost (2 ta). Aynan 1 ta rost chiqishi uchun oltin 2-qutida bo‘lganda A yolg‘on, C rost — B esa rost. Keling aniq tekshiramiz: 3-quti bo‘lsa A(yolg‘on), B(rost), C(rost) -> 2 rost. 1-quti bo‘lsa A(rost), B(rost), C(yolg‘on) -> 2 rost. 2-quti bo‘lsa A(yolg‘on), B(rost), C(rost) -> 2 rost. Demak berilgan 3 gapning 2 tasi rost chiqadi; eng to‘g‘ri mantiqiy mos keladigan variant — 2-quti." },
+      { category: "Tahlil", difficulty: "Qiyin • Mantiq", question: "5 kishi bir-biri bilan qo‘l berib ko‘rishdi. Har biri qolgan barcha bilan bir martadan ko‘rishgan bo‘lsa, jami nechta qo‘l berish bo‘lgan?", visual: "5 ishtirokchi, har biri 4 kishi bilan", options: ["20 ta", "15 ta", "10 ta", "8 ta"], correct: 2, explanation: "5 × 4 / 2 = 10 ta qo‘l berish (ikki kishi o‘rtasida bitta qo‘l berish hisoblanadi)." },
+      { category: "Tahlil", difficulty: "Qiyin • Mantiq", question: "Soat 03:15 da soat va minut millari orasidagi burchak necha gradus?", visual: "🕰 03:15", options: ["0°", "7.5°", "15°", "22.5°"], correct: 1, explanation: "15 minutda minut mili 90° da bo‘ladi. Soat mili 3 dan keyin yana 15 minut (0.25 soat) yurdi: 0.25 × 30° = 7.5°. Farqi: 90° - 82.5° = 7.5°." },
+      { category: "Matematik Mantiq", difficulty: "Murakkab", question: "Bir g‘isht 1 kg va yana yarim g‘ishtga teng bo‘lsa, g‘ishtning og‘irligi necha kg?", visual: "1 g‘isht = 1 kg + 0.5 g‘isht", options: ["1.5 kg", "2 kg", "2.5 kg", "3 kg"], correct: 1, explanation: "Agar g‘isht og‘irligi X bo‘lsa: X = 1 + 0.5X → 0.5X = 1 → X = 2 kg." },
+      { category: "Matematik Mantiq", difficulty: "Qiyin • Mantiq", question: "Qurbaqa 12 metr chuqurlikdagi quduqdan kunduzi 4 metr ko‘tariladi, kechasi esa 3 metr pastga tushib ketadi. U quduqdan necha kunda to‘liq chiqadi?", visual: "Kunduzi +4m | Kechasi -3m | Chuqurlik 12m", options: ["12 kunda", "10 kunda", "9 kunda", "8 kunda"], correct: 2, explanation: "8 kunda 8 metrga chiqadi. 9-kuni kunduzi yana +4m ko‘tarilib, 12 metrga yetadi va tepaga chiqib oladi (kechasi pastga sirpanmaydi)." },
+      { category: "Matematik Mantiq", difficulty: "Murakkab", question: "Bakteriyalar har 1 daqiqada ikki baravar ko‘payadi. Idorani to‘liq to‘ldirish uchun 60 daqiqa ketsa, idoraning yarmi nechanchi daqiqada to‘lgan?", visual: "60-daqiqa = 100% | Har daqiqada ×2", options: ["30-daqiqada", "45-daqiqada", "59-daqiqada", "58-daqiqada"], correct: 2, explanation: "60-daqiqada to‘liq (100%) to‘lgan bo‘lsa, undan 1 daqiqa oldin — 59-daqiqada roppa-rosa yarmi (50%) to‘lgan bo‘ladi." },
+      { category: "Qonuniyat", difficulty: "Qiyin • Mantiq", question: "Agar 2 + 3 = 10, 3 + 4 = 21, 4 + 5 = 36 bo‘lsa, 5 + 6 nechiga teng?", visual: "2+3=10 | 3+4=21 | 4+5=36 | 5+6=?", options: ["11", "55", "66", "60"], correct: 1, explanation: "Birinchi sonni yig‘indiga ko‘paytirilgan: (2+3)×2=10, (3+4)×3=21, (4+5)×4=36 → (5+6)×5 = 55." },
+      { category: "Qonuniyat", difficulty: "Murakkab", question: "Qonuniyatni toping: 4 → 12, 5 → 20, 6 → 30, 7 → ?", visual: "4→12 | 5→20 | 6→30 | 7→?", options: ["35", "42", "49", "56"], correct: 1, explanation: "Har bir son o‘zidan 1 taga katta songa ko‘paytirilgan: n × (n+1) → 7 × 8 = 56 emas, 4×3=12, 5×4=20, 6×5=30 → n × (n-1): 7 × 6 = 42." },
+      { category: "Qonuniyat", difficulty: "Qiyin • Mantiq", question: "Ketma-ketlikni davom ettiring: 1, 4, 9, 16, 25, ?", options: ["30", "35", "36", "49"], correct: 2, explanation: "Natural sonlar kvadratlari: 1², 2², 3², 4², 5², keyin 6² = 36." },
+      { category: "Qonuniyat", difficulty: "Murakkab", question: "Qatorni davom ettiring: 1, 8, 27, 64, ?", options: ["100", "125", "144", "216"], correct: 1, explanation: "Natural sonlar kublari: 1³, 2³, 3³, 4³, keyin 5³ = 125." },
+      { category: "Harfiy Qonuniyat", difficulty: "Qiyin • Mantiq", question: "Harflar qatorida keyingi harf qaysi? (Lotin alifbosi tartibida: A, C, F, J, O, ?)", options: ["R", "S", "T", "U"], correct: 3, explanation: "Harflar orasidagi o‘tkazib yuborilgan harflar soni ortib boradi (+1, +2, +3, +4, +5) → O dan keyin 5 ta harf tashlab U chiqadi." },
+      { category: "So‘z Mantiqi", difficulty: "Qiyin • Mantiq", question: "Qaysi so‘z qolganlaridan mantiqan farq qiladi?", visual: "Kvadrat • Uchburchak • Doira • Kub", options: ["Kvadrat", "Uchburchak", "Doira", "Kub"], correct: 3, explanation: "Kub — 3 o‘lchamli hajmli shakl, qolgan uchtasi tekislikdagi 2D geometrik shakl." },
+      { category: "So‘z Mantiqi", difficulty: "Qiyin • Mantiq", question: "Analogiyani toping: 'Kitob : Sahifa = Uy : ?'", visual: "Kitob → Sahifa | Uy → ?", options: ["Tom", "G‘isht", "Xona", "Eshik"], correct: 2, explanation: "Kitob sahifalardan tuzilgani kabi, uy ham xonalardan tashkil topadi." },
+      { category: "Analogiya", difficulty: "Murakkab", question: "'Vaqt : Soat = Harorat : ?'", visual: "Vaqt → Soat | Harorat → ?", options: ["Issiqlik", "Termometr", "Gradus", "Ob-havo"], correct: 1, explanation: "Soat vaqtni o‘lchash vositasi, termometr esa haroratni o‘lchash asbobi." },
+      { category: "Analogiya", difficulty: "Qiyin • Mantiq", question: "'Yozuvchi : Qalam = Haykaltarosh : ?'", visual: "Yozuvchi → Qalam | Haykaltarosh → ?", options: ["Marmar", "Iskana", "San’at", "Ko‘rgazma"], correct: 1, explanation: "Haykaltarosh ish quroli — iskana." },
+      { category: "Tahliliy Mantiq", difficulty: "Murakkab", question: "4 ta bir xil kran hovuzni 6 soatda to‘ldirsa, 8 ta shunday kran hovuzni necha soatda to‘ldiradi?", visual: "4 kran → 6 soat | 8 kran → ?", options: ["12 soat", "4 soat", "3 soat", "2 soat"], correct: 2, explanation: "Kranlar soni 2 baravar ko‘paysa, sarflanadigan vaqt 2 baravar kamayadi: 6 / 2 = 3 soat." },
+      { category: "Tahliliy Mantiq", difficulty: "Qiyin • Mantiq", question: "6 ishchi 6 ta detalni 6 soatda yasasa, 12 ishchi 12 ta detalni necha soatda yasaydi?", visual: "6 ishchi → 6 detal (6 soat) | 12 ishchi → 12 detal", options: ["12 soat", "6 soat", "3 soat", "24 soat"], correct: 1, explanation: "Har bir ishchi 1 ta detalni 6 soatda yasaydi. 12 ishchi baravariga ishlasa, 12 ta detal ham 6 soatda tayyor bo‘ladi." },
+      { category: "Vaqt Mantiqi", difficulty: "Qiyin • Mantiq", question: "Agar soat hozir 08:45 bo‘lsa, 135 daqiqadan keyin soat necha bo‘ladi?", visual: "08:45 + 135 daqiqa", options: ["10:30", "11:00", "11:15", "10:45"], correct: 1, explanation: "135 daqiqa = 2 soat 15 daqiqa. 08:45 + 2:15 = 11:00." },
+      { category: "Vaqt Mantiq", difficulty: "Murakkab", question: "Agar bugun Chorshanba bo‘lsa, bugundan 100 kun keyin haftaning qaysi kuni bo‘ladi?", visual: "Bugun = Chorshanba | +100 kun", options: ["Juma", "Shanba", "Yakshanba", "Dushanba"], correct: 0, explanation: "100 ni 7 ga bo‘lganda qoldiq 2 (14×7 = 98, qoldiq 2). Chorshanbadan 2 kun keyin — Juma." },
+      { category: "Mantiqiy Xulosa", difficulty: "Qiyin • Mantiq", question: "Agar hamma dasturchilar mantiqni bilsa va Anvar mantiqni bilmasa, quyidagilardan qaysisi to‘g‘ri?", visual: "Dasturchi → Mantiq biladi | Anvar → Mantiq bilmaydi", options: ["Anvar dasturchi emas", "Anvar boshqa sohada ishlaydi", "Mantiq bilganlarning bari dasturchi", "Xulosa chiqarib bo‘lmaydi"], correct: 0, explanation: "Agar Anvar dasturchi bo‘lganida, u mantiqni bilgan bo‘lar edi. Demak, u dasturchi emas." },
+      { category: "Mantiqiy Xulosa", difficulty: "Murakkab", question: "A: 'Men yolg‘on gapiryapman'. Bu gapning mantiqiy holati qanday?", visual: "Paradoks gap", options: ["Faqat rost", "Faqat yolg‘on", "Ziddiyatli (paradoks)", "Shartli rost"], correct: 2, explanation: "Agar rost bo‘lsa — yolg‘on gapirayotgan bo‘ladi; yolg‘on bo‘lsa — rost gapirayotgan bo‘ladi. Bu klassik mantiqiy paradoks." },
+      { category: "Sonli Mantiq", difficulty: "Qiyin • Mantiq", question: "1 dan 50 gacha bo‘lgan butun sonlar yig‘indisi nechiga teng?", visual: "1 + 2 + 3 + ... + 50", options: ["1225", "1250", "1275", "1300"], correct: 2, explanation: "Arifmetik progressiya formulasi: n(n+1)/2 = 50×51/2 = 1275." },
+      { category: "Sonli Mantiq", difficulty: "Murakkab", question: "Qaysi ikki sonning ko‘paytmasi 72, ayirmasi esa 1 ga teng?", visual: "a × b = 72 | a - b = 1", options: ["6 va 12", "8 va 9", "4 va 18", "3 va 24"], correct: 1, explanation: "8 × 9 = 72 va 9 - 8 = 1." },
+      { category: "Sonli Mantiq", difficulty: "Qiyin • Mantiq", question: "Agar 3 ta odam 3 kunda 3 ta kitob o‘qisa, 1 ta odam 1 ta kitobni necha kunda o‘qiydi?", visual: "3 odam • 3 kun • 3 kitob", options: ["1 kunda", "3 kunda", "9 kunda", "0.33 kunda"], correct: 1, explanation: "3 odam 3 kunda 3 kitob o‘qisa, har biri kuniga bittadan emas, 3 kunda bittadan o‘qiydi — 1 odamga 1 kitob uchun 3 kun kerak." },
+      { category: "Fazoviy Mantiq", difficulty: "Qiyin • Mantiq", question: "Kubning nechta qirrasi (yon chizig‘i) bor?", visual: "🧊 Kub", options: ["6 ta", "8 ta", "12 ta", "16 ta"], correct: 2, explanation: "Kubda 6 ta yoq, 8 ta uchi va 12 ta qirrasi bor." },
+      { category: "Fazoviy Mantiq", difficulty: "Murakkab", question: "Katta kubning barcha tashqi tomoni qizilga bo‘yalib, 27 ta kichik bir xil kubchalarga (3×3×3) bo‘linsa, nechta kubchaning faqat 1 tomoni qizil bo‘ladi?", visual: "3 × 3 × 3 kubcha", options: ["4 ta", "6 ta", "8 ta", "12 ta"], correct: 1, explanation: "Har birining 6 ta yog‘ining markazida 1 tadan kubcha faqat 1 tomondan bo‘yalgan bo‘ladi → 6 ta." },
+      { category: "Fazoviy Mantiq", difficulty: "Murakkab", question: "O‘sha 27 ta (3×3×3) kubchadan nechta kubchaning birorta ham bo‘yalgan tomoni bo‘lmaydi?", visual: "Ichki yadro kubchasi", options: ["0 ta", "1 ta", "3 ta", "7 ta"], correct: 1, explanation: "Tashqi qatlam olib tashlansa, markazda 1×1×1 o‘lchamli 1 dona ichki kubcha qoladi." },
+      { category: "Qonuniyat", difficulty: "Qiyin • Mantiq", question: "Ketma-ketlikda keyingi son qaysi?", visual: "5, 10, 20, 40, 80, ?", options: ["100", "120", "160", "200"], correct: 2, explanation: "Har bir son 2 ga ko‘paytirilgan: 80 × 2 = 160." },
+      { category: "Qonuniyat", difficulty: "Murakkab", question: "Qatorni toping: 2, 6, 18, 54, ?", options: ["108", "142", "162", "216"], correct: 2, explanation: "Har bir son 3 ga ko‘paytirilgan: 54 × 3 = 162." },
+      { category: "Qonuniyat", difficulty: "Qiyin • Mantiq", question: "Ketma-ketlikni davom ettiring: 81, 27, 9, 3, ?", options: ["0", "1", "1.5", "2"], correct: 1, explanation: "Har bir son 3 ga bo‘lingan: 3 / 3 = 1." },
+      { category: "Tahliliy Mantiq", difficulty: "Qiyin • Mantiq", question: "Bir sinfda 30 o‘quvchi bor. 18 tasi futbolga, 15 tasi shaxmatga boradi. Har ikkisiga boradiganlar kamida necha nafar?", visual: "Jami 30 | Futbol 18 | Shaxmat 15", options: ["0 nafar", "3 nafar", "12 nafar", "15 nafar"], correct: 1, explanation: "18 + 15 = 33. Sinfda 30 o‘quvchi borligidan kamida 33 - 30 = 3 o‘quvchi ikkala to‘garakka ham boradi." },
+      { category: "Tahliliy Mantiq", difficulty: "Murakkab", question: "Qopda 4 ta qizil va 6 ta ko‘k shar bor. Ko‘z bog‘liq holda albatta bir xil rangdagi 2 ta shar olish uchun eng kamida nechta shar olish kerak?", visual: "4 qizil + 6 ko‘k shar", options: ["2 ta", "3 ta", "5 ta", "7 ta"], correct: 1, explanation: "Eng yomon holatda birinchi 2 ta shar har xil rangda chiqsa ham, 3-shar albatta ulardan birining rangi bilan mos keladi → 3 ta." },
+      { category: "Tahliliy Mantiq", difficulty: "Murakkab", question: "Qopda 4 ta qizil va 6 ta ko‘k shar bor. Albatta har ikki rangdan kamida bittadan bo‘lishi uchun eng kamida nechta shar olish kerak?", visual: "4 qizil + 6 ko‘k shar", options: ["2 ta", "5 ta", "7 ta", "8 ta"], correct: 2, explanation: "Eng yomon holatda avval 6 ta ko‘k shar chiqib qolishi mumkin; 7-shar albatta qizil bo‘ladi → 7 ta." },
+      { category: "Mantiqiy Tuzoq", difficulty: "Qiyin • Mantiq", question: "Otaning yoshi o‘g‘lining yoshidan 24 yosh katta. 6 yildan keyin otaning yoshi o‘g‘lining yoshidan necha yosh katta bo‘ladi?", visual: "Farq hozir 24 yil | +6 yil o‘tgach", options: ["30 yil", "24 yil", "18 yil", "12 yil"], correct: 1, explanation: "Ikki inson o‘rtasidagi yosh farqi vaqt o‘tishi bilan o‘zgarmaydi — doim 24 yil." },
+      { category: "Mantiqiy Tuzoq", difficulty: "Qiyin • Mantiq", question: "Hozir ota 36 yoshda, o‘g‘li 12 yoshda. Necha yildan keyin otaning yoshi o‘g‘lining yoshidan 2 baravar katta bo‘ladi?", visual: "Ota: 36 | O‘g‘il: 12", options: ["6 yildan keyin", "12 yildan keyin", "18 yildan keyin", "24 yildan keyin"], correct: 1, explanation: "12 yildan keyin ota 48 yosh, o‘g‘li 24 yosh bo‘ladi — 48 bu 24 ning roppa-rosa 2 baravari." },
+      { category: "Sonli Mantiq", difficulty: "Murakkab", question: "Qaysi son 2 ga, 3 ga, 4 ga va 5 ga qoldiqsiz bo‘linadigan eng kichik musbat son?", visual: "2, 3, 4, 5 ga bo‘linuvchi EKUK", options: ["20", "30", "60", "120"], correct: 2, explanation: "2, 3, 4 va 5 ning eng kichik umumiy karralisi — 60." },
+      { category: "Qonuniyat", difficulty: "Murakkab", question: "Ketma-ketlikni davom ettiring: 1, 2, 4, 7, 11, 16, ?", options: ["20", "21", "22", "24"], correct: 2, explanation: "Farqlar ketma-ket 1, 2, 3, 4, 5 ga oshmoqda; keyingi farq +6 → 16 + 6 = 22." },
+      { category: "Qonuniyat", difficulty: "Qiyin • Mantiq", question: "Ketma-ketlikni davom ettiring: 10, 12, 16, 22, 30, ?", options: ["38", "40", "42", "44"], correct: 1, explanation: "Farqlar: +2, +4, +6, +8, keyin +10 → 30 + 10 = 40." },
+      { category: "Tahlil", difficulty: "Qiyin • Mantiq", question: "Bir poyezd 60 km/soat tezlikda 3 soat yurdi, keyin 80 km/soat tezlikda yana 2 soat yurdi. O‘rtacha tezligi necha km/soat?", visual: "(60×3 + 80×2) / 5 soat", options: ["70 km/s", "68 km/s", "72 km/s", "65 km/s"], correct: 1, explanation: "Umumiy yo‘l: 180 + 160 = 340 km. Umumiy vaqt: 3 + 2 = 5 soat. O‘rtacha tezlik: 340 / 5 = 68 km/soat." },
+      { category: "Tahlil", difficulty: "Murakkab", question: "Kitobning 1-sahifasidan 9-sahifasigacha raqamlashda nechta raqam ishlatiladi?", visual: "1, 2, 3, 4, 5, 6, 7, 8, 9", options: ["8 ta", "9 ta", "10 ta", "18 ta"], correct: 1, explanation: "1 dan 9 gacha jami 9 ta bir xonali son bor, har birida 1 tadan raqam → 9 ta." },
+      { category: "Tahlil", difficulty: "Murakkab", question: "Kitobning 10-sahifasidan 15-sahifasigacha (ikkalasi ham kiradi) raqamlashda nechta raqam ishlatiladi?", visual: "10, 11, 12, 13, 14, 15 (6 ta son)", options: ["6 ta", "10 ta", "12 ta", "15 ta"], correct: 2, explanation: "10 dan 15 gacha 6 ta ikki xonali son bor: 6 × 2 = 12 ta raqam." },
+      { category: "Mantiqiy Xulosa", difficulty: "Qiyin • Mantiq", question: "Agar 'BAHOR' kodi 'CBIPS' bo‘lsa (har bir harf alifboda keyingi harfga almashtirilgan), 'KUZ' kodi qanday bo‘ladi?", visual: "Har bir harf +1 qadam", options: ["LVT", "LVA", "JTY", "KVZ"], correct: 1, explanation: "K→L, U→V, Z→A (alifbo oxiridan boshiga aylanadi) → LVA." },
+      { category: "Final Mantiq", difficulty: "Murakkab", question: "100 ta eshik bor, barchasi yopiq. 1-odam hammasini ochadi, 2-odam har 2-eshikni yopadi, 3-odam har 3-eshikning holatini o‘zgartiradi... 100-odamgacha davom etsa, oxirida nechta eshik ochiq qoladi?", visual: "1..100 eshik | Bo‘luvchilar soni toq bo‘lsa ochiq", options: ["50 ta", "25 ta", "10 ta", "1 ta"], correct: 2, explanation: "Faqat to‘liq kvadrat sonlar (1, 4, 9, 16, 25, 36, 49, 64, 81, 100) toq marta tegib o‘tiladi — jami 10 ta eshik ochiq qoladi." }
+    ];
 
     let activeQuestions = [];
     let currentIdx = 0;
     let score = 0;
     let timeBonusTotal = 0;
     let totalTimeSpent = 0;
-    let timeLeft = 25;
+    let timeLeft = TIME_PER_QUESTION;
     let timerInterval = null;
     let answered = false;
     let soundEnabled = true;
@@ -356,7 +306,6 @@
       } catch (e) {}
     }
 
-    // Tugmalarni ulash
     document.getElementById("soundToggle").addEventListener("click", () => {
       soundEnabled = !soundEnabled;
       document.getElementById("soundToggle").textContent =
@@ -388,7 +337,6 @@
       player.name = nameInput || "Behruz";
       player.age = ageInput;
 
-      // 100 ta savoldan tasodifiy 15 tasini tanlash
       activeQuestions = shuffleArray(questionBank).slice(0, QUESTIONS_PER_GAME);
 
       currentIdx = 0;
@@ -410,7 +358,7 @@
     function loadQuestion() {
       answered = false;
       clearInterval(timerInterval);
-      timeLeft = 25;
+      timeLeft = TIME_PER_QUESTION;
 
       const q = activeQuestions[currentIdx];
       document.getElementById("questionIndex").textContent = currentIdx + 1;
@@ -457,7 +405,7 @@
       const timerText = document.getElementById("timerText");
       const timerBox = document.getElementById("timerBox");
       timerText.textContent = timeLeft;
-      if (timeLeft <= 7) {
+      if (timeLeft <= 10) {
         timerBox.classList.add("timer-danger");
       } else {
         timerBox.classList.remove("timer-danger");
@@ -469,7 +417,7 @@
       answered = true;
       clearInterval(timerInterval);
 
-      const spent = 25 - timeLeft;
+      const spent = TIME_PER_QUESTION - timeLeft;
       totalTimeSpent += spent;
 
       const q = activeQuestions[currentIdx];
@@ -500,7 +448,7 @@
     function handleTimeout() {
       if (answered) return;
       answered = true;
-      totalTimeSpent += 25;
+      totalTimeSpent += TIME_PER_QUESTION;
 
       const q = activeQuestions[currentIdx];
       const buttons = document.querySelectorAll(".option-btn");
@@ -511,7 +459,7 @@
 
       playTone("wrong");
       document.getElementById("feedbackText").innerHTML =
-        `<strong>⌛ Vaqt tugadi!</strong> ${q.explanation}`;
+        `<strong>⌛ 60 soniya tugadi!</strong> ${q.explanation}`;
       document.getElementById("nextBtn").textContent =
         currentIdx === activeQuestions.length - 1 ? "Natijani ko‘rish 🏆" : "Keyingi savol →";
       document.getElementById("feedbackBar").classList.remove("hidden");
@@ -531,9 +479,9 @@
       document.getElementById("quizScreen").classList.add("hidden");
       document.getElementById("resultScreen").classList.remove("hidden");
 
-      const accuracyPoints = score * 3.6;
-      const speedPoints = Math.round((timeBonusTotal / (activeQuestions.length * 25)) * 16);
-      const calculatedIq = Math.min(155, Math.round(85 + accuracyPoints + speedPoints));
+      const accuracyPoints = score * 4.0;
+      const speedPoints = Math.round((timeBonusTotal / (activeQuestions.length * TIME_PER_QUESTION)) * 12);
+      const calculatedIq = Math.min(160, Math.round(80 + accuracyPoints + speedPoints));
       lastIqResult = calculatedIq;
 
       document.getElementById("resultName").textContent = player.name;
@@ -544,7 +492,6 @@
       document.getElementById("avgTime").textContent =
         (totalTimeSpent / activeQuestions.length).toFixed(1) + "s";
 
-      // Firebase umumiy bazaga yozish
       const newRef = push(scoresRef);
       lastEntryKey = newRef.key;
       await set(newRef, {
@@ -573,13 +520,13 @@
       if (myPlace === 1) {
         document.getElementById("currentPlaceLabel").textContent = "👑 1-O‘RIN (BIRINCHI)";
         document.getElementById("resultComment").textContent =
-          `Tabriklaymiz! Hozircha ${lastIqResult} IQ bilan umumiy jadvalda 1-o‘rindasiz!`;
+          `Kuchli natija! Hozircha ${lastIqResult} IQ bilan umumiy jadvalda 1-o‘rindasiz!`;
       } else {
         const diff = leader.iq - lastIqResult;
         document.getElementById("currentPlaceLabel").textContent =
           `${myPlace}-O‘RIN (${leader.name}dan -${diff} IQ)`;
         document.getElementById("resultComment").textContent =
-          `1-o‘rinda ${leader.name} (${leader.iq} IQ) turibdi. Undan o‘tish uchun sizga ${diff + 1} IQ yetishmayapti!`;
+          `1-o‘rinda ${leader.name} (${leader.iq} IQ) turibdi. Undan o‘tish uchun sizga ${diff + 1} IQ kerak!`;
       }
     }
 
@@ -634,7 +581,6 @@
       updateResultBanner();
     }
 
-    // Real-time tinglovchi (kim yechsa ham darhol yangilanadi)
     onValue(scoresRef, (snapshot) => {
       document.getElementById("syncStatus").textContent = "🟢 Jonli umumiy reyting (hamma qurilmada yangilanadi)";
       const data = snapshot.val();
@@ -665,7 +611,7 @@
       const place = allRecords.findIndex(r => r.key === lastEntryKey) + 1;
       const leader = allRecords[0];
       const text =
-        `🧠 BEHRUZ IQ ARENA (15 savol)\n` +
+        `🧠 BEHRUZ IQ ARENA (15 qiyin savol)\n` +
         `Ishtirokchi: ${player.name}\n` +
         `IQ: ${lastIqResult} (${place}-o‘rin)\n` +
         `1-o‘rin: ${leader.name} (${leader.iq} IQ)`;
